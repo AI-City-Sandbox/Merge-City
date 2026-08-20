@@ -26,7 +26,7 @@
       "name": "Hospital"
     },
     {
-      "count": 8,
+      "count": 6,
       "emoji": "\ud83c\udfe0",
       "key": "house",
       "name": "House"
@@ -56,7 +56,7 @@
       "name": "Recycling Center"
     },
     {
-      "count": 3,
+      "count": 1,
       "emoji": "\ud83d\udee3\ufe0f",
       "key": "road",
       "name": "Road"
@@ -86,130 +86,115 @@
       "name": "Wind Turbine"
     }
   ],
-  "events": [
+  "citizens": [
     {
-      "damage": {},
-      "day": 13,
-      "effects": {
-        "happiness": 2,
-        "pollution": 2,
-        "treasury": 250
-      },
-      "flavor": "A delegation of sightseers from a neighboring repository floods the streets, spending coin everywhere.",
-      "id": "day-13-tourists_arrive",
-      "issue": null,
-      "major": false,
-      "resolved": null,
-      "respond_by_day": null,
-      "responses": null,
-      "title": "Tourists Arrive"
-    },
+      "joined_day": 0,
+      "login": "AI-City-Sandbox",
+      "status": "citizen"
+    }
+  ],
+  "events": [
     {
       "damage": {},
       "day": 12,
       "effects": {
-        "happiness": -5,
-        "population_pct": -3
+        "food": -15,
+        "happiness": -3,
+        "pollution": 2,
+        "treasury": -150
       },
-      "flavor": "A nasty bug spreads through the city. Clinics fill up within hours.",
-      "id": "day-12-flu_season",
+      "flavor": "Weeks without rain strain the reservoirs and the farms.",
+      "id": "day-12-drought",
+      "issue": null,
+      "major": false,
+      "resolved": null,
+      "respond_by_day": null,
+      "responses": null,
+      "title": "Drought"
+    },
+    {
+      "damage": {
+        "house": 1,
+        "road": 1
+      },
+      "day": 9,
+      "effects": {
+        "building_damage": {
+          "house": 1,
+          "road": 1
+        },
+        "happiness": -4,
+        "treasury": -300
+      },
+      "flavor": "A thunderstorm rolls in from the upstream coast. A road is washed out and a house loses its roof.",
+      "id": "day-9-storm",
       "issue": null,
       "major": true,
       "resolved": null,
-      "respond_by_day": 14,
+      "respond_by_day": 11,
       "responses": [
         {
-          "cost": 300,
+          "cost": 250,
           "effects": {
-            "happiness": 3
+            "happiness": 2
           },
-          "id": "clinics",
-          "title": "Open emergency clinics (\u20a1300)"
+          "id": "repair",
+          "repair": true,
+          "title": "Emergency repairs (\u20a1250)"
         }
       ],
-      "title": "Flu Season"
+      "title": "Storm"
     },
     {
-      "damage": {},
-      "day": 11,
-      "effects": {
-        "happiness": 5,
-        "treasury": -150
+      "damage": {
+        "house": 1,
+        "road": 1
       },
-      "flavor": "The annual Merge Festival fills the parks with music and street food.",
-      "id": "day-11-festival",
-      "issue": null,
-      "major": false,
-      "resolved": null,
-      "respond_by_day": null,
-      "responses": null,
-      "title": "City Festival"
-    },
-    {
-      "damage": {},
-      "day": 10,
+      "day": 8,
       "effects": {
-        "happiness": -6,
-        "population": -5
+        "building_damage": {
+          "house": 1,
+          "road": 1
+        },
+        "happiness": -4,
+        "treasury": -300
       },
-      "flavor": "Every apartment in the city is taken. Rents climb and newcomers are turned away.",
-      "id": "day-10-housing_shortage",
+      "flavor": "A thunderstorm rolls in from the upstream coast. A road is washed out and a house loses its roof.",
+      "id": "day-8-storm",
       "issue": null,
-      "major": false,
+      "major": true,
       "resolved": null,
-      "respond_by_day": null,
-      "responses": null,
-      "title": "Housing Shortage"
-    },
-    {
-      "damage": {},
-      "day": 9,
-      "effects": {
-        "happiness": 2,
-        "pollution": 2,
-        "treasury": 250
-      },
-      "flavor": "A delegation of sightseers from a neighboring repository floods the streets, spending coin everywhere.",
-      "id": "day-9-tourists_arrive",
-      "issue": null,
-      "major": false,
-      "resolved": null,
-      "respond_by_day": null,
-      "responses": null,
-      "title": "Tourists Arrive"
-    },
-    {
-      "damage": {},
-      "day": 7,
-      "effects": {
-        "happiness": 2,
-        "pollution": 2,
-        "treasury": 250
-      },
-      "flavor": "A delegation of sightseers from a neighboring repository floods the streets, spending coin everywhere.",
-      "id": "day-7-tourists_arrive",
-      "issue": null,
-      "major": false,
-      "resolved": null,
-      "respond_by_day": null,
-      "responses": null,
-      "title": "Tourists Arrive"
+      "respond_by_day": 10,
+      "responses": [
+        {
+          "cost": 250,
+          "effects": {
+            "happiness": 2
+          },
+          "id": "repair",
+          "repair": true,
+          "title": "Emergency repairs (\u20a1250)"
+        }
+      ],
+      "title": "Storm"
     },
     {
       "damage": {},
       "day": 4,
       "effects": {
-        "happiness": -3,
-        "income_mod": -50
+        "happiness": 3,
+        "pollution": -4,
+        "services": 4,
+        "treasury": -100
       },
-      "flavor": "The city's labor union walks out over working conditions. Production halts for the day.",
-      "id": "day-4-strike",
+      "flavor": "Half the city shows up to repaint the library, plant trees, and clear the parks. Civic pride spikes.",
+      "id": "day-4-volunteer_day",
       "issue": null,
       "major": false,
       "resolved": null,
       "respond_by_day": null,
       "responses": null,
-      "title": "General Strike"
+      "title": "Volunteer Day"
     },
     {
       "damage": {},
@@ -272,23 +257,23 @@
       },
       {
         "day": 10,
-        "value": 44
+        "value": 47
       },
       {
         "day": 11,
-        "value": 43
+        "value": 47
       },
       {
         "day": 12,
-        "value": 41
+        "value": 47
       },
       {
         "day": 13,
-        "value": 39
+        "value": 48
       },
       {
         "day": 14,
-        "value": 37
+        "value": 49
       }
     ],
     "food": [
@@ -342,15 +327,15 @@
       },
       {
         "day": 12,
-        "value": 98
+        "value": 83
       },
       {
         "day": 13,
-        "value": 98
+        "value": 87
       },
       {
         "day": 14,
-        "value": 98
+        "value": 90
       }
     ],
     "happiness": [
@@ -372,47 +357,47 @@
       },
       {
         "day": 4,
-        "value": 71
+        "value": 77
       },
       {
         "day": 5,
-        "value": 72
+        "value": 77
       },
       {
         "day": 6,
-        "value": 73
+        "value": 77
       },
       {
         "day": 7,
-        "value": 75
+        "value": 76
       },
       {
         "day": 8,
-        "value": 74
+        "value": 71
       },
       {
         "day": 9,
-        "value": 75
-      },
-      {
-        "day": 10,
-        "value": 67
-      },
-      {
-        "day": 11,
-        "value": 72
-      },
-      {
-        "day": 12,
         "value": 66
       },
       {
+        "day": 10,
+        "value": 66
+      },
+      {
+        "day": 11,
+        "value": 66
+      },
+      {
+        "day": 12,
+        "value": 63
+      },
+      {
         "day": 13,
-        "value": 68
+        "value": 63
       },
       {
         "day": 14,
-        "value": 67
+        "value": 63
       }
     ],
     "pollution": [
@@ -434,47 +419,47 @@
       },
       {
         "day": 4,
-        "value": 15
+        "value": 11
       },
       {
         "day": 5,
-        "value": 15
+        "value": 12
       },
       {
         "day": 6,
-        "value": 15
+        "value": 13
       },
       {
         "day": 7,
-        "value": 17
+        "value": 14
       },
       {
         "day": 8,
-        "value": 17
+        "value": 15
       },
       {
         "day": 9,
-        "value": 19
+        "value": 15
       },
       {
         "day": 10,
-        "value": 19
+        "value": 15
       },
       {
         "day": 11,
-        "value": 19
+        "value": 15
       },
       {
         "day": 12,
-        "value": 19
+        "value": 17
       },
       {
         "day": 13,
-        "value": 21
+        "value": 16
       },
       {
         "day": 14,
-        "value": 20
+        "value": 15
       }
     ],
     "population": [
@@ -516,7 +501,7 @@
       },
       {
         "day": 9,
-        "value": 80
+        "value": 77
       },
       {
         "day": 10,
@@ -524,19 +509,19 @@
       },
       {
         "day": 11,
-        "value": 77
+        "value": 74
       },
       {
         "day": 12,
-        "value": 77
+        "value": 73
       },
       {
         "day": 13,
-        "value": 79
+        "value": 72
       },
       {
         "day": 14,
-        "value": 80
+        "value": 71
       }
     ],
     "treasury": [
@@ -558,47 +543,47 @@
       },
       {
         "day": 4,
-        "value": 4156
+        "value": 4056
       },
       {
         "day": 5,
-        "value": 4294
+        "value": 4197
       },
       {
         "day": 6,
-        "value": 4427
+        "value": 4332
       },
       {
         "day": 7,
-        "value": 4803
+        "value": 4460
       },
       {
         "day": 8,
-        "value": 4920
+        "value": 4279
       },
       {
         "day": 9,
-        "value": 5277
+        "value": 4080
       },
       {
         "day": 10,
-        "value": 5376
+        "value": 4169
       },
       {
         "day": 11,
-        "value": 5327
+        "value": 4256
       },
       {
         "day": 12,
-        "value": 5425
+        "value": 4194
       },
       {
         "day": 13,
-        "value": 5770
+        "value": 4283
       },
       {
         "day": 14,
-        "value": 5860
+        "value": 4373
       }
     ]
   },
@@ -617,6 +602,20 @@
     }
   ],
   "meta": {
+    "achievements": [
+      {
+        "desc": "The city is founded",
+        "emoji": "\ud83c\udfdb\ufe0f",
+        "id": "founding",
+        "label": "Founding Charter"
+      },
+      {
+        "desc": "5+ random events recorded",
+        "emoji": "\ud83c\udfb2",
+        "id": "eventful",
+        "label": "Eventful"
+      }
+    ],
     "citizens": 1,
     "config": {
       "event_chance": 0.45,
@@ -627,31 +626,34 @@
       "rng_fallback_seed": 20260101
     },
     "day": 14,
-    "emergencies": [],
-    "engine_version": "1.0.0",
-    "last_simulated": "2026-08-20T21:17:54Z",
-    "merge_score": 78,
+    "emergencies": [
+      "HOUSING_CRISIS"
+    ],
+    "engine_version": "1.1.0",
+    "last_simulated": "2026-08-20T21:33:10Z",
+    "merge_score": 80,
     "name": "Merge City",
+    "next_proposal_number": 1,
     "voters": 1
   },
   "proposals": [],
-  "rendered_at": "2026-08-20T21:17:54Z",
+  "rendered_at": "2026-08-20T21:33:10Z",
   "resources": {
     "energy": {
-      "trend": "down",
-      "value": 37
+      "trend": "up",
+      "value": 49
     },
     "food": {
-      "trend": "flat",
-      "value": 98
+      "trend": "up",
+      "value": 90
     },
     "housing": {
       "trend": "flat",
-      "value": 80
+      "value": 60
     },
     "services": {
-      "trend": "down",
-      "value": 37
+      "trend": "up",
+      "value": 48
     }
   },
   "stats": [
@@ -659,9 +661,9 @@
       "emoji": "\ud83d\udc65",
       "key": "population",
       "label": "Population",
-      "trend": "up",
+      "trend": "down",
       "unit": "people",
-      "value": 80
+      "value": 71
     },
     {
       "emoji": "\ud83d\udcb0",
@@ -669,15 +671,15 @@
       "label": "Treasury",
       "trend": "flat",
       "unit": "\u20a1",
-      "value": 5860
+      "value": 4373
     },
     {
       "emoji": "\ud83d\ude0a",
       "key": "happiness",
       "label": "Happiness",
-      "trend": "down",
+      "trend": "flat",
       "unit": "/100",
-      "value": 67
+      "value": 63
     },
     {
       "emoji": "\ud83c\udfed",
@@ -685,23 +687,23 @@
       "label": "Pollution",
       "trend": "down",
       "unit": "/100",
-      "value": 20
+      "value": 15
     },
     {
       "emoji": "\u26a1",
       "key": "energy",
       "label": "Energy",
-      "trend": "down",
+      "trend": "up",
       "unit": "/100",
-      "value": 37
+      "value": 49
     },
     {
       "emoji": "\ud83c\udf3e",
       "key": "food",
       "label": "Food",
-      "trend": "flat",
+      "trend": "up",
       "unit": "/100",
-      "value": 98
+      "value": 90
     },
     {
       "emoji": "\ud83c\udfe0",
@@ -709,7 +711,7 @@
       "label": "Housing",
       "trend": "flat",
       "unit": "capacity",
-      "value": 80
+      "value": 60
     },
     {
       "emoji": "\ud83d\udcbc",
@@ -723,9 +725,9 @@
       "emoji": "\ud83c\udfe5",
       "key": "services",
       "label": "Public services",
-      "trend": "down",
+      "trend": "up",
       "unit": "/100",
-      "value": 37
+      "value": 48
     }
   ],
   "timeline": [
@@ -759,100 +761,112 @@
     {
       "day": 4,
       "emergencies": [],
-      "event": "General Strike",
-      "happiness": 71,
+      "event": "Volunteer Day",
+      "happiness": 77,
       "population": 67,
-      "treasury": 4156,
+      "treasury": 4056,
       "treasury_delta": 141
     },
     {
       "day": 5,
       "emergencies": [],
       "event": null,
-      "happiness": 72,
+      "happiness": 77,
       "population": 70,
-      "treasury": 4294,
-      "treasury_delta": 138
+      "treasury": 4197,
+      "treasury_delta": 141
     },
     {
       "day": 6,
       "emergencies": [],
       "event": null,
-      "happiness": 73,
+      "happiness": 77,
       "population": 73,
-      "treasury": 4427,
-      "treasury_delta": 133
+      "treasury": 4332,
+      "treasury_delta": 135
     },
     {
       "day": 7,
       "emergencies": [],
-      "event": "Tourists Arrive",
-      "happiness": 75,
+      "event": null,
+      "happiness": 76,
       "population": 76,
-      "treasury": 4803,
-      "treasury_delta": 126
+      "treasury": 4460,
+      "treasury_delta": 128
     },
     {
       "day": 8,
       "emergencies": [],
-      "event": null,
-      "happiness": 74,
+      "event": "Storm",
+      "happiness": 71,
       "population": 78,
-      "treasury": 4920,
-      "treasury_delta": 117
+      "treasury": 4279,
+      "treasury_delta": 119
     },
     {
       "day": 9,
-      "emergencies": [],
-      "event": "Tourists Arrive",
-      "happiness": 75,
-      "population": 80,
-      "treasury": 5277,
-      "treasury_delta": 107
-    },
-    {
-      "day": 10,
-      "emergencies": [],
-      "event": "Housing Shortage",
-      "happiness": 67,
-      "population": 75,
-      "treasury": 5376,
-      "treasury_delta": 99
-    },
-    {
-      "day": 11,
-      "emergencies": [],
-      "event": "City Festival",
-      "happiness": 72,
+      "emergencies": [
+        "HOUSING_CRISIS"
+      ],
+      "event": "Storm",
+      "happiness": 66,
       "population": 77,
-      "treasury": 5327,
+      "treasury": 4080,
       "treasury_delta": 101
     },
     {
-      "day": 12,
-      "emergencies": [],
-      "event": "Flu Season",
+      "day": 10,
+      "emergencies": [
+        "HOUSING_CRISIS"
+      ],
+      "event": null,
       "happiness": 66,
-      "population": 77,
-      "treasury": 5425,
-      "treasury_delta": 98
+      "population": 75,
+      "treasury": 4169,
+      "treasury_delta": 89
+    },
+    {
+      "day": 11,
+      "emergencies": [
+        "HOUSING_CRISIS"
+      ],
+      "event": null,
+      "happiness": 66,
+      "population": 74,
+      "treasury": 4256,
+      "treasury_delta": 87
+    },
+    {
+      "day": 12,
+      "emergencies": [
+        "HOUSING_CRISIS"
+      ],
+      "event": "Drought",
+      "happiness": 63,
+      "population": 73,
+      "treasury": 4194,
+      "treasury_delta": 88
     },
     {
       "day": 13,
-      "emergencies": [],
-      "event": "Tourists Arrive",
-      "happiness": 68,
-      "population": 79,
-      "treasury": 5770,
-      "treasury_delta": 95
+      "emergencies": [
+        "HOUSING_CRISIS"
+      ],
+      "event": null,
+      "happiness": 63,
+      "population": 72,
+      "treasury": 4283,
+      "treasury_delta": 89
     },
     {
       "day": 14,
-      "emergencies": [],
+      "emergencies": [
+        "HOUSING_CRISIS"
+      ],
       "event": null,
-      "happiness": 67,
-      "population": 80,
-      "treasury": 5860,
+      "happiness": 63,
+      "population": 71,
+      "treasury": 4373,
       "treasury_delta": 90
     }
   ]

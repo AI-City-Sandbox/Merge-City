@@ -1,81 +1,22 @@
 {
-  "day-10-housing_shortage": {
-    "damage": {},
-    "day": 10,
-    "effects": {
-      "happiness": -6,
-      "population": -5
-    },
-    "flavor": "Every apartment in the city is taken. Rents climb and newcomers are turned away.",
-    "id": "day-10-housing_shortage",
-    "issue": null,
-    "major": false,
-    "resolved": null,
-    "respond_by_day": null,
-    "responses": null,
-    "title": "Housing Shortage",
-    "type": "housing_shortage"
-  },
-  "day-11-festival": {
-    "damage": {},
-    "day": 11,
-    "effects": {
-      "happiness": 5,
-      "treasury": -150
-    },
-    "flavor": "The annual Merge Festival fills the parks with music and street food.",
-    "id": "day-11-festival",
-    "issue": null,
-    "major": false,
-    "resolved": null,
-    "respond_by_day": null,
-    "responses": null,
-    "title": "City Festival",
-    "type": "festival"
-  },
-  "day-12-flu_season": {
+  "day-12-drought": {
     "damage": {},
     "day": 12,
     "effects": {
-      "happiness": -5,
-      "population_pct": -3
-    },
-    "flavor": "A nasty bug spreads through the city. Clinics fill up within hours.",
-    "id": "day-12-flu_season",
-    "issue": null,
-    "major": true,
-    "resolved": null,
-    "respond_by_day": 14,
-    "responses": [
-      {
-        "cost": 300,
-        "effects": {
-          "happiness": 3
-        },
-        "id": "clinics",
-        "title": "Open emergency clinics (\u20a1300)"
-      }
-    ],
-    "title": "Flu Season",
-    "type": "flu_season"
-  },
-  "day-13-tourists_arrive": {
-    "damage": {},
-    "day": 13,
-    "effects": {
-      "happiness": 2,
+      "food": -15,
+      "happiness": -3,
       "pollution": 2,
-      "treasury": 250
+      "treasury": -150
     },
-    "flavor": "A delegation of sightseers from a neighboring repository floods the streets, spending coin everywhere.",
-    "id": "day-13-tourists_arrive",
+    "flavor": "Weeks without rain strain the reservoirs and the farms.",
+    "id": "day-12-drought",
     "issue": null,
     "major": false,
     "resolved": null,
     "respond_by_day": null,
     "responses": null,
-    "title": "Tourists Arrive",
-    "type": "tourists_arrive"
+    "title": "Drought",
+    "type": "drought"
   },
   "day-2-economic_boom": {
     "damage": {},
@@ -94,57 +35,91 @@
     "title": "Economic Boom",
     "type": "economic_boom"
   },
-  "day-4-strike": {
+  "day-4-volunteer_day": {
     "damage": {},
     "day": 4,
     "effects": {
-      "happiness": -3,
-      "income_mod": -50
+      "happiness": 3,
+      "pollution": -4,
+      "services": 4,
+      "treasury": -100
     },
-    "flavor": "The city's labor union walks out over working conditions. Production halts for the day.",
-    "id": "day-4-strike",
+    "flavor": "Half the city shows up to repaint the library, plant trees, and clear the parks. Civic pride spikes.",
+    "id": "day-4-volunteer_day",
     "issue": null,
     "major": false,
     "resolved": null,
     "respond_by_day": null,
     "responses": null,
-    "title": "General Strike",
-    "type": "strike"
+    "title": "Volunteer Day",
+    "type": "volunteer_day"
   },
-  "day-7-tourists_arrive": {
-    "damage": {},
-    "day": 7,
+  "day-8-storm": {
+    "damage": {
+      "house": 1,
+      "road": 1
+    },
+    "day": 8,
     "effects": {
-      "happiness": 2,
-      "pollution": 2,
-      "treasury": 250
+      "building_damage": {
+        "house": 1,
+        "road": 1
+      },
+      "happiness": -4,
+      "treasury": -300
     },
-    "flavor": "A delegation of sightseers from a neighboring repository floods the streets, spending coin everywhere.",
-    "id": "day-7-tourists_arrive",
+    "flavor": "A thunderstorm rolls in from the upstream coast. A road is washed out and a house loses its roof.",
+    "id": "day-8-storm",
     "issue": null,
-    "major": false,
+    "major": true,
     "resolved": null,
-    "respond_by_day": null,
-    "responses": null,
-    "title": "Tourists Arrive",
-    "type": "tourists_arrive"
+    "respond_by_day": 10,
+    "responses": [
+      {
+        "cost": 250,
+        "effects": {
+          "happiness": 2
+        },
+        "id": "repair",
+        "repair": true,
+        "title": "Emergency repairs (\u20a1250)"
+      }
+    ],
+    "title": "Storm",
+    "type": "storm"
   },
-  "day-9-tourists_arrive": {
-    "damage": {},
+  "day-9-storm": {
+    "damage": {
+      "house": 1,
+      "road": 1
+    },
     "day": 9,
     "effects": {
-      "happiness": 2,
-      "pollution": 2,
-      "treasury": 250
+      "building_damage": {
+        "house": 1,
+        "road": 1
+      },
+      "happiness": -4,
+      "treasury": -300
     },
-    "flavor": "A delegation of sightseers from a neighboring repository floods the streets, spending coin everywhere.",
-    "id": "day-9-tourists_arrive",
+    "flavor": "A thunderstorm rolls in from the upstream coast. A road is washed out and a house loses its roof.",
+    "id": "day-9-storm",
     "issue": null,
-    "major": false,
+    "major": true,
     "resolved": null,
-    "respond_by_day": null,
-    "responses": null,
-    "title": "Tourists Arrive",
-    "type": "tourists_arrive"
+    "respond_by_day": 11,
+    "responses": [
+      {
+        "cost": 250,
+        "effects": {
+          "happiness": 2
+        },
+        "id": "repair",
+        "repair": true,
+        "title": "Emergency repairs (\u20a1250)"
+      }
+    ],
+    "title": "Storm",
+    "type": "storm"
   }
 }

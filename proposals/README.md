@@ -13,6 +13,7 @@ proposals/
 └── examples/               ← reference files (never simulated, never scanned)
     ├── example-building.json
     ├── example-law.json
+    ├── example-repeal.json
     ├── example-budget.json
     └── example-event-response.json
 ```
@@ -39,6 +40,7 @@ proposals/
 |---|---|---|
 | `building` | Build `units` (1–3) of a building, charged to the treasury | One-time (up to 3 units/day) |
 | `law` | Adds a law/policy with effect modifiers (see below) | Lasting — active until repealed |
+| `repeal` | Repeals a law by `law_id` (the id or slug from `data/city.json` → `laws`) | Lasting — the law stays in the record as `active: false` |
 | `budget` | Sets the complete budget: all 5 categories, each 0–4, sum ≤ 5 | Lasting — the next budget proposal replaces it wholesale |
 | `event_response` | Responds to a random event before its deadline | One-time — resolves the event |
 
@@ -68,6 +70,15 @@ engine; explain the law in the PR description.
 | ♻️ Recycling Center | ₡300 | 5 | −6 pollution, +3 jobs |
 
 Full economics in [ECONOMY.md](../ECONOMY.md).
+
+## The fast path: prefill buttons on the dashboard
+
+Open event cards on the [dashboard](https://ai-city-sandbox.github.io/Merge-City/)
+show **one-click response buttons** while the response window is open. They
+open GitHub's web editor with a complete `event_response` file pre-filled —
+just set `proposed_by` to your login, commit on a branch, and open the PR.
+
+## Automated checks
 
 ## Automated checks
 

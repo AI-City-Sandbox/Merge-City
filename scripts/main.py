@@ -36,6 +36,7 @@ from engine import run_day as engine_run_day
 from engine import events as events_module
 from engine import validate as engine_validate
 from engine.util import ENGINE_VERSION
+from scripts import schemas
 
 PROPOSAL_SCHEMA = ROOT / ".github" / "schemas" / "proposal.schema.json"
 CITY_SCHEMA = ROOT / ".github" / "schemas" / "city-state.schema.json"
@@ -87,8 +88,8 @@ def compose_report(day, history, prior_record, invalid_proposals, state, treasur
         "",
         "## City status",
         "",
-        f"| Statistic | Value | Change |",
-        f"|---|---|---|",
+        "| Statistic | Value | Change |",
+        "|---|---|---|",
         f"| Population | {stats['population']} | {_delta(history, prior_record, 'population')} |",
         f"| Treasury | ₡{stats['treasury']} | ₡{treasury_delta:+d} |",
         f"| Happiness | {round(stats['happiness'])} | {_delta(history, prior_record, 'happiness')} |",
@@ -162,8 +163,8 @@ def announce_emergencies(day, emergencies):
 
 def cmd_run_day(args):
     data = load_data()
-    state, config, history, events_index, citizens = (
-        data["state"], data["config"], data["history"], data["events_index"], data["citizens"],
+    state, config, history, events_index = (
+        data["state"], data["config"], data["history"], data["events_index"],
     )
     voters, used_api = fetch_roll_call_voters()
     valid, invalid = valid_proposals(PROPOSALS_DIR, voters=voters)
@@ -217,7 +218,7 @@ def cmd_run_day(args):
 
     if args.commit:
         commit_and_push(
-            ["data/"],
+            ["data/", "proposals/"],
             f"[simulate] Day {day}: {record['event']['title'] if record.get('event') else 'quiet day'}",
         )
     print(report)
@@ -263,7 +264,6 @@ def cmd_create_event_issues(args):
 
 def cmd_check_proposals(args):
     voters, used_api = fetch_roll_call_voters()
-    from scripts import schemas
     schema = load_json(PROPOSAL_SCHEMA)
     changed = git("diff", "--name-only", "origin/main...HEAD", check=False).stdout.split()
     proposals = [name for name in changed
@@ -317,7 +317,6 @@ def cmd_count_votes(args):
 
 
 def cmd_validate_all(args):
-    from scripts import schemas
     failures = []
     state = load_json(DATA / "city.json")
     schema = load_json(CITY_SCHEMA)

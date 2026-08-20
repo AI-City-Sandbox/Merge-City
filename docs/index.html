@@ -60,6 +60,25 @@
   }
   .score b { color: var(--gold); font-size: 26px; }
   .score span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .achievements { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+  .achievement {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 6px 12px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .achievement .aemoji { font-size: 16px; }
+  .achievement .adesc { color: var(--muted); font-size: 11px; }
+  .btn {
+    display: inline-block; background: rgba(76, 194, 255, 0.12); color: var(--accent);
+    border: 1px solid rgba(76, 194, 255, 0.4); border-radius: 8px; padding: 3px 10px;
+    font-size: 12px; text-decoration: none; margin-top: 6px;
+  }
+  .btn:hover { background: rgba(76, 194, 255, 0.22); }
+  .citizens { display: flex; flex-wrap: wrap; gap: 8px; }
+  .citizen {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 12px; font-size: 13px;
+  }
+  .citizen .status { color: var(--muted); font-size: 11px; margin-left: 4px; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 60px; }
   .emergency {
     background: linear-gradient(90deg, rgba(255, 107, 107, 0.18), rgba(255, 107, 107, 0.05));
@@ -130,6 +149,7 @@
     <b id="score">—</b>
     <span>Merge Score</span>
   </div>
+  <div class="achievements" id="achievements"></div>
 </header>
 
 <div class="wrap">
@@ -176,6 +196,13 @@
   </section>
 
   <section>
+    <h2>👥 Citizens</h2>
+    <div class="panel">
+      <div class="citizens" id="citizens-list"></div>
+    </div>
+  </section>
+
+  <section>
     <h2>🎲 Recent events</h2>
     <div class="panel" id="events-list"></div>
   </section>
@@ -195,6 +222,7 @@
     <a href="#" id="link-proposals">📝 Proposals</a>
     <a href="#" id="link-rules">📜 Rules</a>
     <a href="#" id="link-history">🗃️ Data history</a>
+    <a href="#" id="link-fork">🍴 Fork this city</a>
   </div>
   <div class="freshtag" id="freshness"></div>
 </div>
@@ -208,8 +236,9 @@
   "use strict";
 
   var FALLBACK = {
-    meta: { name: "Merge City", day: 0, citizens: 0, voters: 0, merge_score: 0, last_simulated: null },
-    stats: [], resources: {}, buildings: [], budget: {}, laws: [], events: [],
+    meta: { name: "Merge City", day: 0, citizens: 0, voters: 0, merge_score: 0, last_simulated: null,
+            emergencies: [], achievements: [], next_proposal_number: 1 },
+    stats: [], resources: {}, buildings: [], budget: {}, laws: [], citizens: [], events: [],
     proposals: [], history: { population: [], treasury: [], happiness: [], pollution: [] }, timeline: []
   };
 
@@ -232,6 +261,20 @@
   fillLink("link-proposals", "/tree/" + ref + "proposals");
   fillLink("link-rules", "/blob/" + ref + "GOVERNANCE.md");
   fillLink("link-history", "/commits/" + ref + "data/city.json");
+  fillLink("link-fork", "/fork");
+
+  // Prefill a proposal file in GitHub's web editor (no token needed — the
+  // citizen only has to fill in their own `proposed_by` and open the PR).
+  function prefillUrl(type, extra, slug, title) {
+    var number = String((window.__nextProposalNumber || 1) + (window.__prefillCounter = (window.__prefillCounter || 0) + 1));
+    while (number.length < 4) number = "0" + number;
+    var filename = "proposals/" + number + "-" + slug + ".json";
+    var proposal = { type: type, title: title, slug: slug, proposed_by: "your-github-login" };
+    Object.keys(extra).forEach(function (key) { proposal[key] = extra[key]; });
+    var json = JSON.stringify(proposal, null, 2) + "\n";
+    return REPO + "/new/" + (window.REPO_BRANCH || "main") + "?filename=" + encodeURIComponent(filename) +
+      "&value=" + encodeURIComponent(json);
+  }
 
   function fmt(n) {
     if (n === null || n === undefined) return "—";
@@ -251,10 +294,20 @@
   }
 
   function render(d) {
+    window.__nextProposalNumber = d.meta.next_proposal_number || 1;
     document.getElementById("city-name").textContent = d.meta.name;
     document.getElementById("day-pill").textContent = "🌇 Day " + d.meta.day +
       " · " + d.meta.citizens + " citizens · " + d.meta.voters + " voters";
     document.getElementById("score").textContent = d.meta.merge_score;
+
+    var achiev = document.getElementById("achievements");
+    var achievements = d.meta.achievements || [];
+    achiev.innerHTML = achievements.length
+      ? achievements.map(function (a) {
+          return '<span class="achievement" title="' + escapeHtml(a.desc) + '"><span class="aemoji">' +
+            escapeHtml(a.emoji) + '</span><span>' + escapeHtml(a.label) + "</span></span>";
+        }).join("")
+      : "";
 
     var emerg = document.getElementById("emergency");
     if (d.meta.emergencies && d.meta.emergencies.length) {
@@ -314,6 +367,14 @@
         }).join("")
       : '<span class="empty">No laws yet — propose the first one.</span>';
 
+    var citizensEl = document.getElementById("citizens-list");
+    citizensEl.innerHTML = (d.citizens || []).length
+      ? d.citizens.map(function (c) {
+          return '<span class="citizen">👤 @' + escapeHtml(c.login) +
+            '<span class="status">joined day ' + (c.joined_day || "0") + "</span></span>";
+        }).join("")
+      : '<span class="empty">No citizens yet — be the first (CITIZENS.md).</span>';
+
     var events = document.getElementById("events-list");
     events.innerHTML = d.events.length
       ? d.events.map(function (e) {
@@ -325,15 +386,23 @@
           else if (e.respond_by_day && d.meta.day <= e.respond_by_day) pills += '<span class="pill respond">respond by day ' + e.respond_by_day + "</span>";
           if (e.major) pills += '<span class="pill major">major</span>';
           var damage = Object.entries(e.damage || {}).map(function (x) { return x[0] + " ×" + x[1]; }).join(", ");
+          var buttons = "";
+          if (!e.resolved && e.responses && e.responses.length && d.meta.day <= e.respond_by_day) {
+            buttons = '<div>' + e.responses.map(function (option) {
+              var slug = ("respond-" + e.id + "-" + option.id).replace(/[^a-z0-9-]/g, "-").substring(0, 40);
+              var url = prefillUrl("event_response", { event_id: e.id, response: option.id, cost: option.cost }, slug, "Respond to " + e.title);
+              return '<a class="btn" href="' + url + '" target="_blank" rel="noopener">📝 ' + escapeHtml(option.title) + "</a> ";
+            }).join("") + "</div>";
+          }
           return '<div class="event"><div class="day">Day ' + e.day + "</div><div><strong>" + title + "</strong>" + pills +
             '<div class="muted">' + escapeHtml(e.flavor) + "</div>" +
             (damage ? '<div class="muted">Damage: ' + escapeHtml(damage) + "</div>" : "") +
-            "</div></div>";
+            buttons + "</div></div>";
         }).join("")
       : '<span class="empty">No events yet. The city sleeps.</span>';
 
     var proposals = document.getElementById("proposals-list");
-    var typeNames = { building: "🏗️ Building", law: "⚖️ Law", budget: "💰 Budget", event_response: "🚨 Event response" };
+    var typeNames = { building: "🏗️ Building", law: "⚖️ Law", repeal: "📜 Repeal", budget: "💰 Budget", event_response: "🚨 Event response" };
     proposals.innerHTML = d.proposals.length
       ? '<table><thead><tr><th>File</th><th>Type</th><th>Title</th><th>Author</th></tr></thead><tbody>' +
         d.proposals.map(function (p) {

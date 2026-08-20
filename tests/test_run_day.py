@@ -1,7 +1,6 @@
 """End-to-end day runs: determinism, ordering, event registration."""
 
 import json
-import unittest
 
 from engine import run_day
 from tests.helpers import MergeCityTestCase, assert_valid_state

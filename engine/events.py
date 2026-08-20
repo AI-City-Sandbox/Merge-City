@@ -124,6 +124,21 @@ EVENTS = [
         "flavor": "Campaign posters appear overnight. Citizens nominate candidates for Mayor in a GitHub Discussion — voters react 🎉 on the candidate's comment (see GOVERNANCE.md §3.3).",
         "effects": {"treasury": -50, "happiness": 2},
     },
+    {
+        "id": "volunteer_day", "title": "Volunteer Day", "weight": 4, "major": False,
+        "flavor": "Half the city shows up to repaint the library, plant trees, and clear the parks. Civic pride spikes.",
+        "effects": {"treasury": -100, "happiness": 3, "pollution": -4, "services": 4},
+    },
+    {
+        "id": "refinery_fire", "title": "Refinery Fire", "weight": 3, "major": True,
+        "conditions": {"pollution": ["gt", 40]},
+        "flavor": "A fire at the harbor refinery sends black smoke over the city. The air is barely breathable.",
+        "effects": {"treasury": -300, "happiness": -5, "pollution": 14},
+        "responses": [
+            {"id": "extinguish", "title": "Deploy the fire brigade (₡350)", "cost": 350,
+             "effects": {"pollution": -8, "happiness": 2}},
+        ],
+    },
 ]
 
 
@@ -185,6 +200,8 @@ def apply_event(state, event, day, record=None):
     for key in ("energy", "food"):
         if key in effects:
             stats[key] = util.clamp(round(stats[key] + effects[key]), 0, 100)
+    if effects.get("services"):
+        stats["services"] = util.clamp(round(stats["services"] + effects["services"]), 0, 100)
     if effects.get("income_mod"):
         stats["_event_income_mod"] = effects["income_mod"]
 
@@ -211,7 +228,7 @@ def render_event_body(record, state, repo_url):
         f"**Effects:** {_render_effects(record['effects'])}",
     ]
     if record["damage"]:
-        lines.append(f"**Damage:** " + ", ".join(f"{b} ×{n}" for b, n in record["damage"].items()))
+        lines.append("**Damage:** " + ", ".join(f"{b} ×{n}" for b, n in record["damage"].items()))
     lines.append("")
     lines.append(
         f"**Citizens:** {state['stats']['population']} · **Treasury:** ₡{state['stats']['treasury']} · "
@@ -242,6 +259,7 @@ def _render_effects(effects):
         "income_mod": "income %",
         "energy": "energy",
         "food": "food",
+        "services": "services",
     }
     parts = []
     for key, value in effects.items():

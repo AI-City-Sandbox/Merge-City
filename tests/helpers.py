@@ -7,7 +7,6 @@ validated separately (`test_committed_state_is_valid`).
 """
 
 import json
-import os
 import sys
 import unittest
 from pathlib import Path
@@ -16,9 +15,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine import run_day, validate  # noqa: E402
+from engine.util import ENGINE_VERSION  # noqa: E402
 
 FOUNDING_STATE = {
-    "version": "1.0.0",
+    "version": ENGINE_VERSION,
     "name": "Merge City",
     "day": 0,
     "created": "2026-01-01T00:00:00Z",
@@ -78,6 +78,12 @@ def run_days(state, days, proposals=None, events_index=None, config=None):
         state, record = run_day.run_day(day, state, config, proposals=proposals, event_index=events_index)
         history.append(record)
     return state, history, events_index
+
+
+def run_days_single(state, day, config, events_index):
+    """Run exactly one day; returns (state, record) for that day."""
+    state, record = run_day.run_day(day, state, config, proposals=None, event_index=events_index)
+    return state, record
 
 
 def assert_valid_state(testcase, state):

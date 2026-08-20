@@ -12,6 +12,7 @@ Outputs:
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -26,15 +27,15 @@ OUT_PATH = ROOT / "docs" / "assets" / "dashboard.json"
 REPORTS_INDEX = DATA / "reports" / "index.json"
 
 STAT_DEFS = [
-    ("population", "Population", "👥", "people", False),
-    ("treasury", "Treasury", "💰", "₡", True),
-    ("happiness", "Happiness", "😊", "/100", False),
-    ("pollution", "Pollution", "🏭", "/100", False),
-    ("energy", "Energy", "⚡", "/100", False),
-    ("food", "Food", "🌾", "/100", False),
-    ("housing", "Housing", "🏠", "capacity", False),
-    ("employment", "Employment", "💼", "%", False),
-    ("services", "Public services", "🏥", "/100", False),
+    ("population", "Population", "👥", "people"),
+    ("treasury", "Treasury", "💰", "₡"),
+    ("happiness", "Happiness", "😊", "/100"),
+    ("pollution", "Pollution", "🏭", "/100"),
+    ("energy", "Energy", "⚡", "/100"),
+    ("food", "Food", "🌾", "/100"),
+    ("housing", "Housing", "🏠", "capacity"),
+    ("employment", "Employment", "💼", "%"),
+    ("services", "Public services", "🏥", "/100"),
 ]
 
 BUILDING_META = {
@@ -88,6 +89,41 @@ def score(state):
     return min(120, round(parts * growth))
 
 
+def achievements(state, events_index, score_value):
+    """City achievements, computed from the committed data (display only)."""
+    stats = state["stats"]
+    earned = [{"id": "founding", "emoji": "🏛️", "label": "Founding Charter",
+               "desc": "The city is founded"}]
+    candidates = [
+        ("metropolis", "🏙️", "Metropolis", "population ≥ 100", stats["population"] >= 100),
+        ("fort_knox", "💰", "Fort Knox", "treasury ≥ ₡10,000", stats["treasury"] >= 10000),
+        ("green_city", "🌿", "Green City", "pollution ≤ 10 with ≥ 30 citizens",
+         stats["pollution"] <= 10 and stats["population"] >= 30),
+        ("well_served", "🏥", "Well Served", "public services ≥ 90", stats["services"] >= 90),
+        ("powered_up", "⚡", "Powered Up", "energy ≥ 90", stats["energy"] >= 90),
+        ("happy_town", "😊", "Happy Town", "happiness ≥ 80", stats["happiness"] >= 80),
+        ("eventful", "🎲", "Eventful", "5+ random events recorded", len(events_index) >= 5),
+        ("golden_age", "🏆", "Golden Age", "Merge Score ≥ 100", score_value >= 100),
+    ]
+    for ident, emoji, label, desc, condition in candidates:
+        if condition:
+            earned.append({"id": ident, "emoji": emoji, "label": label, "desc": desc})
+    return earned
+
+
+def next_proposal_number(proposals_dir):
+    """The next available proposals/NNNN- number."""
+    highest = 0
+    try:
+        for entry in proposals_dir.iterdir():
+            match = re.match(r"^(\d{4})-", entry.name)
+            if match:
+                highest = max(highest, int(match.group(1)))
+    except OSError:
+        pass
+    return highest + 1
+
+
 def render():
     state = load_json(DATA / "city.json", {})
     config = load_json(DATA / "config.json", {})
@@ -97,25 +133,28 @@ def render():
     voters = load_json(ROOT / ".github" / "voters.json", {})
     stats = state.get("stats", {})
     days = state.get("day", 0)
+    merge_score = score(state)
 
-    events = sorted(
-        [record for record in events_index.values() if not isinstance(record, list)],
-        key=lambda record: record.get("day", 0),
-        reverse=True,
-    )[:20]
+    events = sorted(events_index.values(), key=lambda record: record.get("day", 0), reverse=True)[:20]
     timeline = sorted(history, key=lambda record: record.get("day", 0))[-60:]
+    emergencies = history[-1].get("emergencies", []) if history else []
 
     building_rows = []
     for building, count in sorted((state.get("buildings") or {}).items()):
         name, emoji = BUILDING_META.get(building, (building, "🏗️"))
         building_rows.append({"key": building, "name": name, "emoji": emoji, "count": count})
 
-    proposal_files = sorted(
-        (Path(PROPOSALS_DIR) / name for name in os_listdir(PROPOSALS_DIR) if name.endswith(".json")),
-        key=lambda p: p.name,
-    )
+    citizen_rows = [
+        {"login": login, "joined_day": entry.get("joined_day"), "status": entry.get("status", "citizen")}
+        for login, entry in sorted((citizens or {}).items(), key=lambda item: item[1].get("joined_day", 0))
+    ]
+
     proposals_out = []
-    for path in proposal_files:
+    try:
+        proposal_paths = [path for path in PROPOSALS_DIR.iterdir() if path.suffix == ".json"]
+    except OSError:
+        proposal_paths = []
+    for path in sorted(proposal_paths, key=lambda p: p.name):
         data = load_json(path, {})
         if data:
             data["file"] = path.name
@@ -128,16 +167,18 @@ def render():
             "day": days,
             "citizens": len(citizens),
             "voters": len(voters.get("voters", [])),
-            "merge_score": score(state),
+            "merge_score": merge_score,
             "last_simulated": state.get("last_simulated"),
             "engine_version": state.get("version"),
             "config": config,
-            "emergencies": [],
+            "emergencies": emergencies,
+            "achievements": achievements(state, events_index, merge_score),
+            "next_proposal_number": next_proposal_number(PROPOSALS_DIR),
         },
         "stats": [
             {"key": key, "label": label, "emoji": emoji, "unit": unit, "value": stats.get(key, 0),
              "trend": trend(history, key) if key != "treasury" else "flat"}
-            for key, label, emoji, unit, _int in STAT_DEFS
+            for key, label, emoji, unit in STAT_DEFS
         ],
         "resources": {
             "energy": {"value": stats.get("energy", 0), "trend": trend(history, "energy")},
@@ -148,6 +189,7 @@ def render():
         "buildings": building_rows,
         "budget": stats.get("budget", {}),
         "laws": state.get("laws", []),
+        "citizens": citizen_rows,
         "events": [{
             "id": record.get("id"), "day": record.get("day"), "title": record.get("title"),
             "flavor": record.get("flavor"), "major": record.get("major"),
@@ -182,12 +224,6 @@ def _utcnow():
     from datetime import datetime, timezone
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-
-def os_listdir(path):
-    try:
-        return [entry.name for entry in path.iterdir()]
-    except OSError:
-        return []
 
 
 def main(argv=None):

@@ -62,7 +62,7 @@
         "treasury": 3134,
         "unemployment": 17
       },
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "treasury_delta": 134
   },
@@ -145,7 +145,7 @@
         "treasury": 3873,
         "unemployment": 16
       },
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "treasury_delta": 139
   },
@@ -212,7 +212,7 @@
         "treasury": 4015,
         "unemployment": 16
       },
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "treasury_delta": 142
   },
@@ -227,18 +227,20 @@
       "damage": {},
       "day": 4,
       "effects": {
-        "happiness": -3,
-        "income_mod": -50
+        "happiness": 3,
+        "pollution": -4,
+        "services": 4,
+        "treasury": -100
       },
-      "flavor": "The city's labor union walks out over working conditions. Production halts for the day.",
-      "id": "day-4-strike",
+      "flavor": "Half the city shows up to repaint the library, plant trees, and clear the parks. Civic pride spikes.",
+      "id": "day-4-volunteer_day",
       "issue": null,
       "major": false,
       "resolved": null,
       "respond_by_day": null,
       "responses": null,
-      "title": "General Strike",
-      "type": "strike"
+      "title": "Volunteer Day",
+      "type": "volunteer_day"
     },
     "proposals": [],
     "snapshot": {
@@ -286,16 +288,16 @@
         "employment": 84,
         "energy": 74,
         "food": 91,
-        "happiness": 71,
+        "happiness": 77,
         "housing": 80,
         "jobs": 48,
-        "pollution": 15,
+        "pollution": 11,
         "population": 67,
-        "services": 78,
-        "treasury": 4156,
+        "services": 82,
+        "treasury": 4056,
         "unemployment": 16
       },
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "treasury_delta": 141
   },
@@ -353,18 +355,18 @@
         "employment": 84,
         "energy": 70,
         "food": 93,
-        "happiness": 72,
+        "happiness": 77,
         "housing": 80,
         "jobs": 48,
-        "pollution": 15,
+        "pollution": 12,
         "population": 70,
-        "services": 75,
-        "treasury": 4294,
+        "services": 78,
+        "treasury": 4197,
         "unemployment": 16
       },
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
-    "treasury_delta": 138
+    "treasury_delta": 141
   },
   {
     "config": {
@@ -420,18 +422,18 @@
         "employment": 81,
         "energy": 65,
         "food": 95,
-        "happiness": 73,
+        "happiness": 77,
         "housing": 80,
         "jobs": 48,
-        "pollution": 15,
+        "pollution": 13,
         "population": 73,
-        "services": 71,
-        "treasury": 4427,
+        "services": 73,
+        "treasury": 4332,
         "unemployment": 19
       },
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
-    "treasury_delta": 133
+    "treasury_delta": 135
   },
   {
     "config": {
@@ -440,24 +442,7 @@
     },
     "day": 7,
     "emergencies": [],
-    "event": {
-      "damage": {},
-      "day": 7,
-      "effects": {
-        "happiness": 2,
-        "pollution": 2,
-        "treasury": 250
-      },
-      "flavor": "A delegation of sightseers from a neighboring repository floods the streets, spending coin everywhere.",
-      "id": "day-7-tourists_arrive",
-      "issue": null,
-      "major": false,
-      "resolved": null,
-      "respond_by_day": null,
-      "responses": null,
-      "title": "Tourists Arrive",
-      "type": "tourists_arrive"
-    },
+    "event": null,
     "proposals": [],
     "snapshot": {
       "buildings": {
@@ -504,18 +489,18 @@
         "employment": 79,
         "energy": 60,
         "food": 96,
-        "happiness": 75,
+        "happiness": 76,
         "housing": 80,
         "jobs": 48,
-        "pollution": 17,
+        "pollution": 14,
         "population": 76,
-        "services": 65,
-        "treasury": 4803,
+        "services": 67,
+        "treasury": 4460,
         "unemployment": 21
       },
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
-    "treasury_delta": 126
+    "treasury_delta": 128
   },
   {
     "config": {
@@ -524,19 +509,52 @@
     },
     "day": 8,
     "emergencies": [],
-    "event": null,
+    "event": {
+      "damage": {
+        "house": 1,
+        "road": 1
+      },
+      "day": 8,
+      "effects": {
+        "building_damage": {
+          "house": 1,
+          "road": 1
+        },
+        "happiness": -4,
+        "treasury": -300
+      },
+      "flavor": "A thunderstorm rolls in from the upstream coast. A road is washed out and a house loses its roof.",
+      "id": "day-8-storm",
+      "issue": null,
+      "major": true,
+      "resolved": null,
+      "respond_by_day": 10,
+      "responses": [
+        {
+          "cost": 250,
+          "effects": {
+            "happiness": 2
+          },
+          "id": "repair",
+          "repair": true,
+          "title": "Emergency repairs (\u20a1250)"
+        }
+      ],
+      "title": "Storm",
+      "type": "storm"
+    },
     "proposals": [],
     "snapshot": {
       "buildings": {
         "factory": 1,
         "farm": 2,
         "hospital": 1,
-        "house": 8,
+        "house": 7,
         "library": 1,
         "park": 2,
         "police_station": 1,
         "recycling_center": 1,
-        "road": 3,
+        "road": 2,
         "school": 1,
         "shop": 3,
         "solar_plant": 1,
@@ -571,18 +589,18 @@
         "employment": 78,
         "energy": 54,
         "food": 97,
-        "happiness": 74,
+        "happiness": 71,
         "housing": 80,
         "jobs": 48,
-        "pollution": 17,
+        "pollution": 15,
         "population": 78,
-        "services": 58,
-        "treasury": 4920,
+        "services": 60,
+        "treasury": 4279,
         "unemployment": 22
       },
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
-    "treasury_delta": 117
+    "treasury_delta": 119
   },
   {
     "config": {
@@ -590,24 +608,42 @@
       "events_enabled": true
     },
     "day": 9,
-    "emergencies": [],
+    "emergencies": [
+      "HOUSING_CRISIS"
+    ],
     "event": {
-      "damage": {},
+      "damage": {
+        "house": 1,
+        "road": 1
+      },
       "day": 9,
       "effects": {
-        "happiness": 2,
-        "pollution": 2,
-        "treasury": 250
+        "building_damage": {
+          "house": 1,
+          "road": 1
+        },
+        "happiness": -4,
+        "treasury": -300
       },
-      "flavor": "A delegation of sightseers from a neighboring repository floods the streets, spending coin everywhere.",
-      "id": "day-9-tourists_arrive",
+      "flavor": "A thunderstorm rolls in from the upstream coast. A road is washed out and a house loses its roof.",
+      "id": "day-9-storm",
       "issue": null,
-      "major": false,
+      "major": true,
       "resolved": null,
-      "respond_by_day": null,
-      "responses": null,
-      "title": "Tourists Arrive",
-      "type": "tourists_arrive"
+      "respond_by_day": 11,
+      "responses": [
+        {
+          "cost": 250,
+          "effects": {
+            "happiness": 2
+          },
+          "id": "repair",
+          "repair": true,
+          "title": "Emergency repairs (\u20a1250)"
+        }
+      ],
+      "title": "Storm",
+      "type": "storm"
     },
     "proposals": [],
     "snapshot": {
@@ -615,12 +651,12 @@
         "factory": 1,
         "farm": 2,
         "hospital": 1,
-        "house": 8,
+        "house": 6,
         "library": 1,
         "park": 2,
         "police_station": 1,
         "recycling_center": 1,
-        "road": 3,
+        "road": 1,
         "school": 1,
         "shop": 3,
         "solar_plant": 1,
@@ -655,182 +691,16 @@
         "employment": 77,
         "energy": 49,
         "food": 98,
-        "happiness": 75,
-        "housing": 80,
-        "jobs": 48,
-        "pollution": 19,
-        "population": 80,
-        "services": 51,
-        "treasury": 5277,
+        "happiness": 66,
+        "housing": 70,
+        "jobs": 47,
+        "pollution": 15,
+        "population": 77,
+        "services": 53,
+        "treasury": 4080,
         "unemployment": 23
       },
-      "version": "1.0.0"
-    },
-    "treasury_delta": 107
-  },
-  {
-    "config": {
-      "event_chance": 0.45,
-      "events_enabled": true
-    },
-    "day": 10,
-    "emergencies": [],
-    "event": {
-      "damage": {},
-      "day": 10,
-      "effects": {
-        "happiness": -6,
-        "population": -5
-      },
-      "flavor": "Every apartment in the city is taken. Rents climb and newcomers are turned away.",
-      "id": "day-10-housing_shortage",
-      "issue": null,
-      "major": false,
-      "resolved": null,
-      "respond_by_day": null,
-      "responses": null,
-      "title": "Housing Shortage",
-      "type": "housing_shortage"
-    },
-    "proposals": [],
-    "snapshot": {
-      "buildings": {
-        "factory": 1,
-        "farm": 2,
-        "hospital": 1,
-        "house": 8,
-        "library": 1,
-        "park": 2,
-        "police_station": 1,
-        "recycling_center": 1,
-        "road": 3,
-        "school": 1,
-        "shop": 3,
-        "solar_plant": 1,
-        "wind_turbine": 0
-      },
-      "created": "2026-01-01T00:00:00Z",
-      "day": 10,
-      "founded": 0,
-      "laws": [
-        {
-          "active": true,
-          "day": 0,
-          "effects": {
-            "tax_mod": 0
-          },
-          "id": "law-founding-charter",
-          "proposed_by": "founders",
-          "slug": "founding-charter",
-          "title": "Founding Charter",
-          "type": "law"
-        }
-      ],
-      "name": "Merge City",
-      "stats": {
-        "budget": {
-          "culture": 1,
-          "economy": 1,
-          "infrastructure": 1,
-          "reserve": 1,
-          "services": 1
-        },
-        "employment": 76,
-        "energy": 44,
-        "food": 98,
-        "happiness": 67,
-        "housing": 80,
-        "jobs": 48,
-        "pollution": 19,
-        "population": 75,
-        "services": 45,
-        "treasury": 5376,
-        "unemployment": 24
-      },
-      "version": "1.0.0"
-    },
-    "treasury_delta": 99
-  },
-  {
-    "config": {
-      "event_chance": 0.45,
-      "events_enabled": true
-    },
-    "day": 11,
-    "emergencies": [],
-    "event": {
-      "damage": {},
-      "day": 11,
-      "effects": {
-        "happiness": 5,
-        "treasury": -150
-      },
-      "flavor": "The annual Merge Festival fills the parks with music and street food.",
-      "id": "day-11-festival",
-      "issue": null,
-      "major": false,
-      "resolved": null,
-      "respond_by_day": null,
-      "responses": null,
-      "title": "City Festival",
-      "type": "festival"
-    },
-    "proposals": [],
-    "snapshot": {
-      "buildings": {
-        "factory": 1,
-        "farm": 2,
-        "hospital": 1,
-        "house": 8,
-        "library": 1,
-        "park": 2,
-        "police_station": 1,
-        "recycling_center": 1,
-        "road": 3,
-        "school": 1,
-        "shop": 3,
-        "solar_plant": 1,
-        "wind_turbine": 0
-      },
-      "created": "2026-01-01T00:00:00Z",
-      "day": 11,
-      "founded": 0,
-      "laws": [
-        {
-          "active": true,
-          "day": 0,
-          "effects": {
-            "tax_mod": 0
-          },
-          "id": "law-founding-charter",
-          "proposed_by": "founders",
-          "slug": "founding-charter",
-          "title": "Founding Charter",
-          "type": "law"
-        }
-      ],
-      "name": "Merge City",
-      "stats": {
-        "budget": {
-          "culture": 1,
-          "economy": 1,
-          "infrastructure": 1,
-          "reserve": 1,
-          "services": 1
-        },
-        "employment": 76,
-        "energy": 43,
-        "food": 98,
-        "happiness": 72,
-        "housing": 80,
-        "jobs": 48,
-        "pollution": 19,
-        "population": 77,
-        "services": 44,
-        "treasury": 5327,
-        "unemployment": 24
-      },
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "treasury_delta": 101
   },
@@ -839,184 +709,10 @@
       "event_chance": 0.45,
       "events_enabled": true
     },
-    "day": 12,
-    "emergencies": [],
-    "event": {
-      "damage": {},
-      "day": 12,
-      "effects": {
-        "happiness": -5,
-        "population_pct": -3
-      },
-      "flavor": "A nasty bug spreads through the city. Clinics fill up within hours.",
-      "id": "day-12-flu_season",
-      "issue": null,
-      "major": true,
-      "resolved": null,
-      "respond_by_day": 14,
-      "responses": [
-        {
-          "cost": 300,
-          "effects": {
-            "happiness": 3
-          },
-          "id": "clinics",
-          "title": "Open emergency clinics (\u20a1300)"
-        }
-      ],
-      "title": "Flu Season",
-      "type": "flu_season"
-    },
-    "proposals": [],
-    "snapshot": {
-      "buildings": {
-        "factory": 1,
-        "farm": 2,
-        "hospital": 1,
-        "house": 8,
-        "library": 1,
-        "park": 2,
-        "police_station": 1,
-        "recycling_center": 1,
-        "road": 3,
-        "school": 1,
-        "shop": 3,
-        "solar_plant": 1,
-        "wind_turbine": 0
-      },
-      "created": "2026-01-01T00:00:00Z",
-      "day": 12,
-      "founded": 0,
-      "laws": [
-        {
-          "active": true,
-          "day": 0,
-          "effects": {
-            "tax_mod": 0
-          },
-          "id": "law-founding-charter",
-          "proposed_by": "founders",
-          "slug": "founding-charter",
-          "title": "Founding Charter",
-          "type": "law"
-        }
-      ],
-      "name": "Merge City",
-      "stats": {
-        "budget": {
-          "culture": 1,
-          "economy": 1,
-          "infrastructure": 1,
-          "reserve": 1,
-          "services": 1
-        },
-        "employment": 76,
-        "energy": 41,
-        "food": 98,
-        "happiness": 66,
-        "housing": 80,
-        "jobs": 48,
-        "pollution": 19,
-        "population": 77,
-        "services": 42,
-        "treasury": 5425,
-        "unemployment": 24
-      },
-      "version": "1.0.0"
-    },
-    "treasury_delta": 98
-  },
-  {
-    "config": {
-      "event_chance": 0.45,
-      "events_enabled": true
-    },
-    "day": 13,
-    "emergencies": [],
-    "event": {
-      "damage": {},
-      "day": 13,
-      "effects": {
-        "happiness": 2,
-        "pollution": 2,
-        "treasury": 250
-      },
-      "flavor": "A delegation of sightseers from a neighboring repository floods the streets, spending coin everywhere.",
-      "id": "day-13-tourists_arrive",
-      "issue": null,
-      "major": false,
-      "resolved": null,
-      "respond_by_day": null,
-      "responses": null,
-      "title": "Tourists Arrive",
-      "type": "tourists_arrive"
-    },
-    "proposals": [],
-    "snapshot": {
-      "buildings": {
-        "factory": 1,
-        "farm": 2,
-        "hospital": 1,
-        "house": 8,
-        "library": 1,
-        "park": 2,
-        "police_station": 1,
-        "recycling_center": 1,
-        "road": 3,
-        "school": 1,
-        "shop": 3,
-        "solar_plant": 1,
-        "wind_turbine": 0
-      },
-      "created": "2026-01-01T00:00:00Z",
-      "day": 13,
-      "founded": 0,
-      "laws": [
-        {
-          "active": true,
-          "day": 0,
-          "effects": {
-            "tax_mod": 0
-          },
-          "id": "law-founding-charter",
-          "proposed_by": "founders",
-          "slug": "founding-charter",
-          "title": "Founding Charter",
-          "type": "law"
-        }
-      ],
-      "name": "Merge City",
-      "stats": {
-        "budget": {
-          "culture": 1,
-          "economy": 1,
-          "infrastructure": 1,
-          "reserve": 1,
-          "services": 1
-        },
-        "employment": 76,
-        "energy": 39,
-        "food": 98,
-        "happiness": 68,
-        "housing": 80,
-        "jobs": 48,
-        "pollution": 21,
-        "population": 79,
-        "services": 40,
-        "treasury": 5770,
-        "unemployment": 24
-      },
-      "version": "1.0.0"
-    },
-    "treasury_delta": 95
-  },
-  {
-    "config": {
-      "event_chance": 0.45,
-      "events_enabled": true
-    },
-    "day": 14,
-    "emergencies": [],
+    "day": 10,
+    "emergencies": [
+      "HOUSING_CRISIS"
+    ],
     "event": null,
     "proposals": [],
     "snapshot": {
@@ -1024,12 +720,306 @@
         "factory": 1,
         "farm": 2,
         "hospital": 1,
-        "house": 8,
+        "house": 6,
         "library": 1,
         "park": 2,
         "police_station": 1,
         "recycling_center": 1,
-        "road": 3,
+        "road": 1,
+        "school": 1,
+        "shop": 3,
+        "solar_plant": 1,
+        "wind_turbine": 0
+      },
+      "created": "2026-01-01T00:00:00Z",
+      "day": 10,
+      "founded": 0,
+      "laws": [
+        {
+          "active": true,
+          "day": 0,
+          "effects": {
+            "tax_mod": 0
+          },
+          "id": "law-founding-charter",
+          "proposed_by": "founders",
+          "slug": "founding-charter",
+          "title": "Founding Charter",
+          "type": "law"
+        }
+      ],
+      "name": "Merge City",
+      "stats": {
+        "budget": {
+          "culture": 1,
+          "economy": 1,
+          "infrastructure": 1,
+          "reserve": 1,
+          "services": 1
+        },
+        "employment": 76,
+        "energy": 47,
+        "food": 98,
+        "happiness": 66,
+        "housing": 60,
+        "jobs": 46,
+        "pollution": 15,
+        "population": 75,
+        "services": 49,
+        "treasury": 4169,
+        "unemployment": 24
+      },
+      "version": "1.1.0"
+    },
+    "treasury_delta": 89
+  },
+  {
+    "config": {
+      "event_chance": 0.45,
+      "events_enabled": true
+    },
+    "day": 11,
+    "emergencies": [
+      "HOUSING_CRISIS"
+    ],
+    "event": null,
+    "proposals": [],
+    "snapshot": {
+      "buildings": {
+        "factory": 1,
+        "farm": 2,
+        "hospital": 1,
+        "house": 6,
+        "library": 1,
+        "park": 2,
+        "police_station": 1,
+        "recycling_center": 1,
+        "road": 1,
+        "school": 1,
+        "shop": 3,
+        "solar_plant": 1,
+        "wind_turbine": 0
+      },
+      "created": "2026-01-01T00:00:00Z",
+      "day": 11,
+      "founded": 0,
+      "laws": [
+        {
+          "active": true,
+          "day": 0,
+          "effects": {
+            "tax_mod": 0
+          },
+          "id": "law-founding-charter",
+          "proposed_by": "founders",
+          "slug": "founding-charter",
+          "title": "Founding Charter",
+          "type": "law"
+        }
+      ],
+      "name": "Merge City",
+      "stats": {
+        "budget": {
+          "culture": 1,
+          "economy": 1,
+          "infrastructure": 1,
+          "reserve": 1,
+          "services": 1
+        },
+        "employment": 76,
+        "energy": 47,
+        "food": 98,
+        "happiness": 66,
+        "housing": 60,
+        "jobs": 46,
+        "pollution": 15,
+        "population": 74,
+        "services": 47,
+        "treasury": 4256,
+        "unemployment": 24
+      },
+      "version": "1.1.0"
+    },
+    "treasury_delta": 87
+  },
+  {
+    "config": {
+      "event_chance": 0.45,
+      "events_enabled": true
+    },
+    "day": 12,
+    "emergencies": [
+      "HOUSING_CRISIS"
+    ],
+    "event": {
+      "damage": {},
+      "day": 12,
+      "effects": {
+        "food": -15,
+        "happiness": -3,
+        "pollution": 2,
+        "treasury": -150
+      },
+      "flavor": "Weeks without rain strain the reservoirs and the farms.",
+      "id": "day-12-drought",
+      "issue": null,
+      "major": false,
+      "resolved": null,
+      "respond_by_day": null,
+      "responses": null,
+      "title": "Drought",
+      "type": "drought"
+    },
+    "proposals": [],
+    "snapshot": {
+      "buildings": {
+        "factory": 1,
+        "farm": 2,
+        "hospital": 1,
+        "house": 6,
+        "library": 1,
+        "park": 2,
+        "police_station": 1,
+        "recycling_center": 1,
+        "road": 1,
+        "school": 1,
+        "shop": 3,
+        "solar_plant": 1,
+        "wind_turbine": 0
+      },
+      "created": "2026-01-01T00:00:00Z",
+      "day": 12,
+      "founded": 0,
+      "laws": [
+        {
+          "active": true,
+          "day": 0,
+          "effects": {
+            "tax_mod": 0
+          },
+          "id": "law-founding-charter",
+          "proposed_by": "founders",
+          "slug": "founding-charter",
+          "title": "Founding Charter",
+          "type": "law"
+        }
+      ],
+      "name": "Merge City",
+      "stats": {
+        "budget": {
+          "culture": 1,
+          "economy": 1,
+          "infrastructure": 1,
+          "reserve": 1,
+          "services": 1
+        },
+        "employment": 76,
+        "energy": 47,
+        "food": 83,
+        "happiness": 63,
+        "housing": 60,
+        "jobs": 46,
+        "pollution": 17,
+        "population": 73,
+        "services": 47,
+        "treasury": 4194,
+        "unemployment": 24
+      },
+      "version": "1.1.0"
+    },
+    "treasury_delta": 88
+  },
+  {
+    "config": {
+      "event_chance": 0.45,
+      "events_enabled": true
+    },
+    "day": 13,
+    "emergencies": [
+      "HOUSING_CRISIS"
+    ],
+    "event": null,
+    "proposals": [],
+    "snapshot": {
+      "buildings": {
+        "factory": 1,
+        "farm": 2,
+        "hospital": 1,
+        "house": 6,
+        "library": 1,
+        "park": 2,
+        "police_station": 1,
+        "recycling_center": 1,
+        "road": 1,
+        "school": 1,
+        "shop": 3,
+        "solar_plant": 1,
+        "wind_turbine": 0
+      },
+      "created": "2026-01-01T00:00:00Z",
+      "day": 13,
+      "founded": 0,
+      "laws": [
+        {
+          "active": true,
+          "day": 0,
+          "effects": {
+            "tax_mod": 0
+          },
+          "id": "law-founding-charter",
+          "proposed_by": "founders",
+          "slug": "founding-charter",
+          "title": "Founding Charter",
+          "type": "law"
+        }
+      ],
+      "name": "Merge City",
+      "stats": {
+        "budget": {
+          "culture": 1,
+          "economy": 1,
+          "infrastructure": 1,
+          "reserve": 1,
+          "services": 1
+        },
+        "employment": 76,
+        "energy": 48,
+        "food": 87,
+        "happiness": 63,
+        "housing": 60,
+        "jobs": 46,
+        "pollution": 16,
+        "population": 72,
+        "services": 47,
+        "treasury": 4283,
+        "unemployment": 24
+      },
+      "version": "1.1.0"
+    },
+    "treasury_delta": 89
+  },
+  {
+    "config": {
+      "event_chance": 0.45,
+      "events_enabled": true
+    },
+    "day": 14,
+    "emergencies": [
+      "HOUSING_CRISIS"
+    ],
+    "event": null,
+    "proposals": [],
+    "snapshot": {
+      "buildings": {
+        "factory": 1,
+        "farm": 2,
+        "hospital": 1,
+        "house": 6,
+        "library": 1,
+        "park": 2,
+        "police_station": 1,
+        "recycling_center": 1,
+        "road": 1,
         "school": 1,
         "shop": 3,
         "solar_plant": 1,
@@ -1062,18 +1052,18 @@
           "services": 1
         },
         "employment": 76,
-        "energy": 37,
-        "food": 98,
-        "happiness": 67,
-        "housing": 80,
-        "jobs": 48,
-        "pollution": 20,
-        "population": 80,
-        "services": 37,
-        "treasury": 5860,
+        "energy": 49,
+        "food": 90,
+        "happiness": 63,
+        "housing": 60,
+        "jobs": 46,
+        "pollution": 15,
+        "population": 71,
+        "services": 48,
+        "treasury": 4373,
         "unemployment": 24
       },
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "treasury_delta": 90
   }

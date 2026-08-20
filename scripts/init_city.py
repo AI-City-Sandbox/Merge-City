@@ -6,8 +6,6 @@
 """
 
 import json
-import os
-import subprocess
 import sys
 
 from common import gh, load_json, repo_slug, repo_url

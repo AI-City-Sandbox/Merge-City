@@ -56,6 +56,12 @@ class TestValidateProposal(unittest.TestCase):
         self.assertTrue(validate_proposal(proposal(type="event_response", event_id="day-9-storm", response="nuke", cost=250)))
         self.assertTrue(validate_proposal(proposal(type="event_response", event_id="day-9-storm", response="repair", cost=-5)))
 
+    def test_repeal(self):
+        good = proposal(type="repeal", law_id="law-clean-air-act")
+        self.assertEqual(validate_proposal(good), [])
+        self.assertTrue(validate_proposal(proposal(type="repeal")))
+        self.assertTrue(validate_proposal(proposal(type="repeal", law_id="")))
+
 
 class TestApplyProposal(MergeCityTestCase):
     def test_building_charges_treasury(self):
@@ -144,3 +150,49 @@ class TestApplyProposal(MergeCityTestCase):
         laws = proposal(type="law", effects={"tax_mod": 2, "happiness_mod": 1})
         _, _ = apply_proposal(state, laws, {}, self.config)
         assert_valid_state(self, state)
+
+    def test_law_ids_are_deterministic(self):
+        first = json.loads(json.dumps(self.state))
+        second = json.loads(json.dumps(self.state))
+        law = proposal(type="law", effects={"tax_mod": 3})
+        _, _ = apply_proposal(first, law, {}, self.config)
+        _, _ = apply_proposal(second, law, {}, self.config)
+        self.assertEqual(first["laws"][-1]["id"], second["laws"][-1]["id"])
+        self.assertEqual(first["laws"][-1]["id"], "law-" + law["slug"])
+
+    def test_duplicate_law_slugs_get_distinct_deterministic_ids(self):
+        state = json.loads(json.dumps(self.state))
+        law = proposal(type="law", effects={"tax_mod": 1})
+        _, _ = apply_proposal(state, law, {}, self.config)
+        _, _ = apply_proposal(state, law, {}, self.config)
+        ids = [entry["id"] for entry in state["laws"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertIn("law-" + law["slug"] + "-2", ids)
+
+    def test_repeal_deactivates_law(self):
+        state = json.loads(json.dumps(self.state))
+        law = proposal(type="law", effects={"tax_mod": 5}, slug="clean-air-act")
+        _, _ = apply_proposal(state, law, {}, self.config)
+        law_id = state["laws"][-1]["id"]
+        record, errors = apply_proposal(
+            state, proposal(type="repeal", law_id=law_id), {}, self.config,
+        )
+        self.assertEqual(errors, [])
+        self.assertEqual(record["type"], "repeal")
+        self.assertFalse(state["laws"][-1]["active"])
+
+    def test_repeal_rejects_missing_or_inactive_law(self):
+        state = json.loads(json.dumps(self.state))
+        record, errors = apply_proposal(
+            state, proposal(type="repeal", law_id="law-no-such-law"), {}, self.config,
+        )
+        self.assertIsNone(record)
+        self.assertTrue(any("no law" in e for e in errors))
+        _, _ = apply_proposal(
+            state, proposal(type="law", effects={"tax_mod": 1}), {}, self.config,
+        )
+        law_id = state["laws"][-1]["id"]
+        _, _ = apply_proposal(state, proposal(type="repeal", law_id=law_id), {}, self.config)
+        again, errors2 = apply_proposal(state, proposal(type="repeal", law_id=law_id), {}, self.config)
+        self.assertIsNone(again)
+        self.assertTrue(any("already repealed" in e for e in errors2))

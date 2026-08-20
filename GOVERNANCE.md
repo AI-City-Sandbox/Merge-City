@@ -66,12 +66,12 @@ census commits are in the history.
 
 4.1. Laws are `type: law` proposals. Each law has effects from the allowed
 list (`proposals/README.md`), clamped by the engine to ±25 (growth modifiers
-±10).
+±10). The engine assigns a deterministic id `law-<slug>`.
 
-4.2. Laws are active until repealed. **Repeal** = a PR that either removes
-the law from `data/city.json`'s `laws` array (processed by maintainers, since
-`data/` edits are not simulated) or sets `"active": false`. The standard way
-is a PR that flips `active` to false — the engine respects it.
+4.2. Laws are active until repealed. **Repeal** = a `type: repeal` proposal
+with the `law_id` (the id or slug from `data/city.json` → `laws`). When it is
+adopted, the simulation marks the law `active: false` — the law stays in the
+record as constitutional history, and its effects stop applying.
 
 4.3. Budgets are `type: budget` proposals. Categories: services,
 infrastructure, economy, culture, reserve, each 0–4. **Constitutional cap:

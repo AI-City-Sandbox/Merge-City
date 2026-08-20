@@ -34,17 +34,15 @@ simulation engine running in GitHub Actions.
 | GitHub feature | Role in the city |
 |---|---|
 | **Issues** | Citizen registration, debates, random event announcements, emergencies |
-| **Pull requests** | Laws, buildings, budgets, and event responses — every city change is proposed and merged as a PR |
+| **Pull requests** | Laws, buildings, budgets, repeals, and event responses — every city change is proposed and merged as a PR |
 | **Reactions** | Votes. 🎉 on the Roll Call issue = voter registration; 👍/👎 on a PR = your vote on a proposal |
 | **Discussions** | Elections, campaigns, and long-form debate |
 | **Actions** | The deterministic simulation engine, event generation, voter census, validation, dashboard rendering |
 | **Pages** | The public [city dashboard](https://ai-city-sandbox.github.io/Merge-City/) |
 | **Git history** | The database. Every simulation result is a commit; every change is transparent and reversible |
 
-### The core loop
-
-1. **Register** — submit a citizen registration Issue (or comment `/join` on the Roll Call issue), get approved, react 🎉. You are now a voter.
-2. **Propose** — open a PR adding `proposals/NNNN-<slug>.json` (a law, building, budget, or event response).
+### 1. **Register** — submit a citizen registration Issue (or comment `/join` on the Roll Call issue), get approved, react 🎉. You are now a voter.
+2. **Propose** — open a PR adding `proposals/NNNN-<slug>.json` (a law, building, budget, repeal, or event response). Open events show one-click prefill buttons on the dashboard.
 3. **Debate & vote** — citizens discuss in Issues and vote 👍/👎 on the PR. Quorum is 3 citizen voters; 60% approval passes.
 4. **Simulate** — once a day, GitHub Actions runs the deterministic engine: it applies merged proposals, ticks the economy (population, treasury, happiness, pollution, energy, food, housing, employment, services), rolls for a random event, and commits the new state.
 5. **React** — events open Issues citizens can respond to with emergency proposals before a deadline.

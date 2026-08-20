@@ -7,7 +7,6 @@ only ever produce a bounded, reviewable state change.
 """
 
 import re
-import uuid
 from copy import deepcopy
 
 from . import catalog, util
@@ -30,8 +29,8 @@ def validate_proposal(data):
         return ["proposal root must be an object"]
 
     proposal_type = data.get("type")
-    if proposal_type not in ("building", "law", "budget", "event_response"):
-        errors.append(f"type must be one of building|law|budget|event_response (got {proposal_type!r})")
+    if proposal_type not in ("building", "law", "repeal", "budget", "event_response"):
+        errors.append(f"type must be one of building|law|repeal|budget|event_response (got {proposal_type!r})")
 
     title = data.get("title")
     if not isinstance(title, str) or not (5 <= len(title) <= 80):
@@ -55,6 +54,10 @@ def validate_proposal(data):
                     errors.append(f"effect key {key!r} not allowed (allowed: {', '.join(catalog.LAW_EFFECT_KEYS)})")
                 elif not isinstance(value, (int, float)):
                     errors.append(f"effect {key!r} must be numeric")
+    elif proposal_type == "repeal":
+        law_id = data.get("law_id")
+        if not isinstance(law_id, str) or not law_id:
+            errors.append("law_id must be the id (or slug) of the law to repeal")
     elif proposal_type == "budget":
         budget = data.get("budget", {})
         for key, value in budget.items():
@@ -72,9 +75,9 @@ def validate_proposal(data):
         if not isinstance(event_id, str) or not re.match(r"^day-\d+-[a-z0-9_]+$", event_id):
             errors.append("event_id must look like day-<n>-<event_type>")
         if not isinstance(data.get("response"), str) or data.get("response", "") not in (
-            "repair", "clean_up", "clinics",
+            "repair", "clean_up", "clinics", "extinguish",
         ):
-            errors.append("response must be one of repair|clean_up|clinics")
+            errors.append("response must be one of repair|clean_up|clinics|extinguish")
         if not isinstance(data.get("cost"), int) or data.get("cost", 0) < 0:
             errors.append("cost must be a non-negative integer")
 
@@ -99,10 +102,16 @@ def _coerce_modifier_table(table):
     return {float(key): value for key, value in table.items()}
 
 
-def _distinct_id(existing_ids, kind):
-    candidate = f"{kind}-{uuid.uuid4().hex[:8]}"
+def _law_id(existing_ids, slug):
+    """Deterministic law id: `law-<slug>`, disambiguated with a counter.
+
+    Never random — the engine's reproducibility guarantee extends to ids.
+    """
+    candidate = f"law-{slug}"
+    counter = 2
     while candidate in existing_ids:
-        candidate = f"{kind}-{uuid.uuid4().hex[:8]}"
+        candidate = f"law-{slug}-{counter}"
+        counter += 1
     return candidate
 
 
@@ -136,7 +145,7 @@ def apply_proposal(state, proposal, event_index, config):
 
     if ptype == "law":
         existing_ids = {law.get("id") for law in state.get("laws", [])}
-        law_id = _distinct_id(existing_ids, "law")
+        law_id = _law_id(existing_ids, proposal["slug"])
         state.setdefault("laws", []).append({
             "id": law_id,
             "title": proposal["title"],
@@ -151,6 +160,21 @@ def apply_proposal(state, proposal, event_index, config):
             "day": proposal.get("_day"),
         })
         return {"type": "law", "id": law_id, "effects": proposal.get("effects", {})}, []
+
+    if ptype == "repeal":
+        law_id = proposal["law_id"]
+        target = None
+        for law in state.get("laws", []):
+            if law.get("id") == law_id or law.get("slug") == law_id:
+                target = law
+                break
+        if target is None:
+            return None, [f"no law with id or slug {law_id!r}"]
+        if not target.get("active", True):
+            return None, [f"law {law_id!r} is already repealed"]
+        target["active"] = False
+        target["repealed_day"] = proposal.get("_day")
+        return {"type": "repeal", "law_id": target["id"], "title": target.get("title")}, []
 
     if ptype == "budget":
         budget = {key: max(0, min(MAX_BUDGET_CATEGORY, int(value)))

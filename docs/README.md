@@ -14,8 +14,14 @@ The page never calls the GitHub API (so it is immune to rate limits and needs
 no token): workflows project the state of the repository into
 `dashboard.json`, and Pages serves both files. The page builds itself from
 that JSON — stats cards, resource gauges, charts (canvas, hand-rolled), the
-building and budget tables, laws, recent events, active proposals, and the
-day-by-day timeline.
+building and budget tables, laws, citizens, achievements, recent events,
+active proposals, and the day-by-day timeline.
+
+Open events also show **one-click response buttons** that prefill a
+`proposals/NNNN-<slug>.json` file in GitHub's web editor via its
+`/new/<branch>?filename=…&value=…` URL — the citizen only has to fill in
+their own `proposed_by` and open the pull request. `404.html` redirects
+unknown paths back to the city square.
 
 `scripts/render.py` is deterministic: the dashboard is a pure function of
 `data/city.json`, `data/history.json`, `data/events/index.json`,

@@ -6,7 +6,7 @@ from .events import make_event_record
 from .sim import simulate_day
 from .util import load_state_copy
 
-_ORDER = {"building": 0, "law": 1, "budget": 2, "event_response": 3}
+_ORDER = {"building": 0, "law": 1, "repeal": 2, "budget": 3, "event_response": 4}
 
 
 def run_day(day, pre_day_state, config, proposals=None, event_index=None):

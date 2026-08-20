@@ -4,12 +4,12 @@ import json
 import random
 import unittest
 
-from engine import catalog, events as events_module
+from engine import catalog
 from engine.events import (
     EVENTS, apply_event, draw_event, eligible_events, make_event_record, render_event_body,
 )
 from engine.event_choice import choose_event
-from tests.helpers import MergeCityTestCase, load_config, load_state
+from tests.helpers import MergeCityTestCase, load_state
 
 
 class TestEventCatalog(unittest.TestCase):

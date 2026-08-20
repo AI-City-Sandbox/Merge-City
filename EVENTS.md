@@ -24,6 +24,9 @@ can always be reproduced from the git history.
 | City Festival | 5 | — | — | −₡150, happiness +5 |
 | Tech Breakthrough | 3 | — | — | +₡150, happiness +4, pollution −3 |
 | Drought | 5 | — | — | −₡150, happiness −3, pollution +2, food −15 |
+| Election Season | 3 | — | population > 50 | −₡50, happiness +2 — candidates campaign in Discussions, voters react 🎉 (GOVERNANCE.md §3.3) |
+| Volunteer Day | 4 | — | — | −₡100, happiness +3, pollution −4, services +4 |
+| 🔥 Refinery Fire | 3 | ✅ | pollution > 40 | −₡300, happiness −5, pollution +14 |
 
 Weights are relative; conditioned events only enter the pool when their
 condition holds. If the city has no roads or houses left when a storm hits,
@@ -56,6 +59,7 @@ Available responses per event:
 | Storm | `repair` | ₡250 | restores the lost house and road, happiness +2 |
 | Pollution Crisis | `clean_up` | ₡400 | pollution −10, happiness +2 |
 | Flu Season | `clinics` | ₡300 | happiness +3 |
+| Refinery Fire | `extinguish` | ₡350 | pollution −8, happiness +2 |
 
 The next simulation applies the response (validating the event id, the
 deadline, and the treasury). The event is then marked `resolved` in

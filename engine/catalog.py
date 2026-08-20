@@ -102,6 +102,7 @@ EVENT_EFFECT_KEYS = (
     "income_mod",
     "energy",
     "food",
+    "services",
     "building_damage",
 )
 

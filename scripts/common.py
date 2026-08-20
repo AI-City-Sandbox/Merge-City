@@ -12,13 +12,14 @@ import subprocess
 import urllib.request
 from pathlib import Path
 
+from scripts import schemas
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CITY_PATH = DATA / "city.json"
 CONFIG_PATH = DATA / "config.json"
 HISTORY_PATH = DATA / "history.json"
 EVENTS_INDEX_PATH = DATA / "events" / "index.json"
-CITIZENS_PATH = DATA / "citizens.json"
 VOTERS_PATH = ROOT / ".github" / "voters.json"
 PROPOSALS_DIR = ROOT / "proposals"
 ROLL_CALL_LABEL = "roll-call"
@@ -55,7 +56,6 @@ def load_data():
         "config": load_json(CONFIG_PATH, {}),
         "history": load_json(HISTORY_PATH, []),
         "events_index": load_json(EVENTS_INDEX_PATH, {}),
-        "citizens": load_json(CITIZENS_PATH, {}),
     }
 
 
@@ -188,7 +188,6 @@ def valid_proposals(directory=PROPOSALS_DIR, voters=None):
             continue
         data["_file"] = path
         try:
-            from scripts import schemas
             schemas.validate(data, load_json(ROOT / ".github" / "schemas" / "proposal.schema.json"))
         except schemas.SchemaError as error:
             invalid.append({"file": path, "errors": [error.message if hasattr(error, "message") else str(error)]})

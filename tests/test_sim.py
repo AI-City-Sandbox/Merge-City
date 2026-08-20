@@ -3,7 +3,7 @@
 import json
 
 from engine import sim
-from tests.helpers import MergeCityTestCase, assert_valid_state, run_days
+from tests.helpers import FOUNDING_STATE, MergeCityTestCase, assert_valid_state, load_config, run_days, run_days_single
 
 
 class TestSimulationInvariants(MergeCityTestCase):
@@ -14,6 +14,28 @@ class TestSimulationInvariants(MergeCityTestCase):
         first, _, _ = run_days(self.state, 5)
         second, _, _ = run_days(self.state, 5)
         self.assertEqual(first, second)
+
+    def test_committed_history_replays_exactly(self):
+        """The committed data/history.json and data/city.json must be
+        reproducible from the founding state and this engine build."""
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        committed_history = json.loads((root / "data" / "history.json").read_text())
+        committed_state = json.loads((root / "data" / "city.json").read_text())
+        committed_state.pop("last_simulated", None)
+
+        state = json.loads(json.dumps(FOUNDING_STATE))
+        state.pop("last_simulated", None)
+        config = load_config()
+        events_index = {}
+        for day in range(1, len(committed_history) + 1):
+            state, record = run_days_single(state, day, config, events_index)
+            self.assertEqual(
+                json.dumps(record["snapshot"], sort_keys=True),
+                json.dumps(committed_history[day - 1]["snapshot"], sort_keys=True),
+                f"day {day} snapshot is not reproducible",
+            )
+        self.assertEqual(json.dumps(state, sort_keys=True), json.dumps(committed_state, sort_keys=True))
 
     def test_long_run_stays_valid_and_bounded(self):
         state, history, events_index = run_days(self.state, 120)

@@ -3,12 +3,12 @@
     "factory": 1,
     "farm": 2,
     "hospital": 1,
-    "house": 8,
+    "house": 6,
     "library": 1,
     "park": 2,
     "police_station": 1,
     "recycling_center": 1,
-    "road": 3,
+    "road": 1,
     "school": 1,
     "shop": 3,
     "solar_plant": 1,
@@ -17,7 +17,7 @@
   "created": "2026-01-01T00:00:00Z",
   "day": 14,
   "founded": 0,
-  "last_simulated": "2026-08-20T21:17:54Z",
+  "last_simulated": "2026-08-20T21:33:10Z",
   "laws": [
     {
       "active": true,
@@ -42,16 +42,16 @@
       "services": 1
     },
     "employment": 76,
-    "energy": 37,
-    "food": 98,
-    "happiness": 67,
-    "housing": 80,
-    "jobs": 48,
-    "pollution": 20,
-    "population": 80,
-    "services": 37,
-    "treasury": 5860,
+    "energy": 49,
+    "food": 90,
+    "happiness": 63,
+    "housing": 60,
+    "jobs": 46,
+    "pollution": 15,
+    "population": 71,
+    "services": 48,
+    "treasury": 4373,
     "unemployment": 24
   },
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

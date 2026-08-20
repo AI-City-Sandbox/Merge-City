@@ -6,10 +6,11 @@
   "type": "object",
   "required": ["type", "title", "slug"],
   "properties": {
-    "type": { "type": "string", "enum": ["building", "law", "budget", "event_response"] },
+    "type": { "type": "string", "enum": ["building", "law", "repeal", "budget", "event_response"] },
     "title": { "type": "string", "minLength": 5, "maxLength": 80 },
     "slug": { "type": "string", "pattern": "^[a-z0-9-]{3,40}$" },
     "proposed_by": { "type": "string", "description": "GitHub login of the proposer." },
+    "law_id": { "type": "string", "minLength": 3, "description": "Required when type=repeal: the id or slug of the law to repeal." },
     "building": { "type": "string", "description": "Required when type=building." },
     "units": { "type": "integer", "minimum": 1, "maximum": 3, "description": "Required when type=building; capped at 3/day by the engine." },
     "effects": {
@@ -25,7 +26,7 @@
       "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 4 }
     },
     "event_id": { "type": "string", "pattern": "^day-\\d+-[a-z0-9_]+$", "description": "Required when type=event_response." },
-    "response": { "type": "string", "enum": ["repair", "clean_up", "clinics"], "description": "Required when type=event_response." },
+    "response": { "type": "string", "enum": ["repair", "clean_up", "clinics", "extinguish"], "description": "Required when type=event_response." },
     "cost": { "type": "integer", "minimum": 0, "description": "Required when type=event_response; must match the announced option." }
   },
   "allOf": [
@@ -36,6 +37,10 @@
     {
       "if": { "properties": { "type": { "const": "law" } } },
       "then": { "required": ["effects"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "repeal" } } },
+      "then": { "required": ["law_id"] }
     },
     {
       "if": { "properties": { "type": { "const": "budget" } } },
