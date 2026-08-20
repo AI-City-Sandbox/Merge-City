@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🗳️ Roll Call — register and vote
+    url: https://github.com/AI-City-Sandbox/Merge-City/issues?q=label%3Aroll-call
+    about: Comment /join and react 🎉 to register as a citizen voter.
+  - name: 📜 City rules
+    url: https://github.com/AI-City-Sandbox/Merge-City/blob/main/GOVERNANCE.md
+    about: Laws, voting rules, quorum, and thresholds.
+  - name: 📖 Gameplay guide
+    url: https://github.com/AI-City-Sandbox/Merge-City/blob/main/README.md
+    about: How the city works, end to end.

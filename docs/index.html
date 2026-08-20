@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Merge City — a living city governed by pull requests, powered by GitHub Actions.">
+<title>Merge City — Living City Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏙️</text></svg>">
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #131c2e;
+    --panel-2: #182338;
+    --line: #24344f;
+    --text: #e6edf7;
+    --muted: #8ea0bd;
+    --accent: #4cc2ff;
+    --good: #3ddc97;
+    --bad: #ff6b6b;
+    --warn: #ffc24b;
+    --gold: #ffd166;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .skyline {
+    position: relative;
+    overflow: hidden;
+    padding: 48px 16px 24px;
+    text-align: center;
+    background: linear-gradient(180deg, #0d1730 0%, #12233f 55%, #0b1220 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .skyline::before {
+    content: "🏢🏬🏦🏥🏫🌆🏙️🌃🏗️🌇";
+    position: absolute;
+    bottom: -14px; left: 0; right: 0;
+    font-size: clamp(28px, 6vw, 72px);
+    letter-spacing: 0.06em;
+    opacity: 0.16;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .city-name { font-size: clamp(28px, 5vw, 44px); font-weight: 800; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .city-sub { color: var(--muted); margin: 0 0 18px; }
+  .day-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(76, 194, 255, 0.12); border: 1px solid rgba(76, 194, 255, 0.35);
+    color: var(--accent); border-radius: 999px; padding: 6px 16px; font-weight: 700;
+  }
+  .score {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+    background: rgba(255, 209, 102, 0.1); border: 1px solid rgba(255, 209, 102, 0.4);
+    border-radius: 14px; padding: 10px 22px; margin-top: 14px;
+  }
+  .score b { color: var(--gold); font-size: 26px; }
+  .score span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .achievements { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+  .achievement {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 6px 12px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .achievement .aemoji { font-size: 16px; }
+  .achievement .adesc { color: var(--muted); font-size: 11px; }
+  .btn {
+    display: inline-block; background: rgba(76, 194, 255, 0.12); color: var(--accent);
+    border: 1px solid rgba(76, 194, 255, 0.4); border-radius: 8px; padding: 3px 10px;
+    font-size: 12px; text-decoration: none; margin-top: 6px;
+  }
+  .btn:hover { background: rgba(76, 194, 255, 0.22); }
+  .citizens { display: flex; flex-wrap: wrap; gap: 8px; }
+  .citizen {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 12px; font-size: 13px;
+  }
+  .citizen .status { color: var(--muted); font-size: 11px; margin-left: 4px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 60px; }
+  .emergency {
+    background: linear-gradient(90deg, rgba(255, 107, 107, 0.18), rgba(255, 107, 107, 0.05));
+    border: 1px solid rgba(255, 107, 107, 0.5); border-radius: 12px;
+    padding: 12px 18px; margin-bottom: 18px; font-weight: 600;
+  }
+  h2 { font-size: 18px; margin: 34px 0 12px; display: flex; align-items: center; gap: 8px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .card .value { font-size: 26px; font-weight: 700; margin: 2px 0; }
+  .card .unit { color: var(--muted); font-size: 13px; }
+  .trend-up { color: var(--good); }
+  .trend-down { color: var(--bad); }
+  .trend-flat { color: var(--muted); }
+  .gauges { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .gauge { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .gauge .top { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .gauge .bar { height: 10px; background: var(--panel-2); border-radius: 999px; overflow: hidden; }
+  .gauge .fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  canvas { width: 100%; height: 190px; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { color: var(--muted); text-align: left; font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  td { padding: 6px 8px; border-bottom: 1px solid rgba(36, 52, 79, 0.5); }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 11px; font-weight: 700; margin-left: 6px; vertical-align: 2px; }
+  .pill.major { background: rgba(255, 107, 107, 0.18); color: var(--bad); }
+  .pill.respond { background: rgba(255, 194, 75, 0.18); color: var(--warn); }
+  .pill.resolved { background: rgba(61, 220, 151, 0.16); color: var(--good); }
+  .event { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(36, 52, 79, 0.5); }
+  .event:last-child { border-bottom: none; }
+  .event .day { color: var(--muted); font-size: 13px; min-width: 56px; font-variant-numeric: tabular-nums; }
+  .event a { color: var(--accent); text-decoration: none; }
+  .event a:hover { text-decoration: underline; }
+  .muted { color: var(--muted); }
+  .empty { color: var(--muted); font-style: italic; }
+  ul.laws { margin: 0; padding-left: 20px; }
+  ul.laws li { margin-bottom: 6px; }
+  .badge { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); margin-right: 6px; }
+  .timeline { display: flex; flex-direction: column; gap: 6px; max-height: 400px; overflow-y: auto; padding-right: 6px; }
+  .tl-row { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 6px 10px; background: var(--panel-2); border-radius: 8px; font-size: 13px; }
+  .tl-row .tday { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tl-row .tevent { color: var(--warn); }
+  .tl-row .tdelta { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .pos { color: var(--good); } .neg { color: var(--bad); }
+  footer { border-top: 1px solid var(--line); padding: 26px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); }
+  .freshtag { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0 4px; }
+  .links a { color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: 13px; }
+  .links a:hover { border-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="skyline">
+  <h1 class="city-name" id="city-name">Merge City</h1>
+  <p class="city-sub">A living city where laws are pull requests, debates are issues, and GitHub Actions runs the economy.</p>
+  <div>
+    <span class="day-pill" id="day-pill">🌇 Day 0</span>
+  </div>
+  <div class="score">
+    <b id="score">—</b>
+    <span>Merge Score</span>
+  </div>
+  <div class="achievements" id="achievements"></div>
+</header>
+
+<div class="wrap">
+  <div class="emergency" id="emergency" hidden></div>
+
+  <section>
+    <h2>📊 City statistics</h2>
+    <div class="cards" id="stats-cards"></div>
+  </section>
+
+  <section>
+    <h2>⚙️ Resource levels</h2>
+    <div class="gauges" id="gauges"></div>
+  </section>
+
+  <section>
+    <h2>📈 History</h2>
+    <div class="grid-2">
+      <div class="panel"><canvas id="chart-pop"></canvas></div>
+      <div class="panel"><canvas id="chart-treasury"></canvas></div>
+      <div class="panel"><canvas id="chart-happiness"></canvas></div>
+      <div class="panel"><canvas id="chart-pollution"></canvas></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🏗️ Buildings &amp; budget</h2>
+    <div class="grid-2">
+      <div class="panel">
+        <table id="buildings-table"><thead><tr><th>Building</th><th class="num">Count</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="panel">
+        <p class="muted" style="margin-top:0">Budget multipliers (0–4, constitutional cap 5). Raise categories through budget proposals.</p>
+        <table id="budget-table"><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>⚖️ Laws of the city</h2>
+    <div class="panel">
+      <ul class="laws" id="laws-list"></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>👥 Citizens</h2>
+    <div class="panel">
+      <div class="citizens" id="citizens-list"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎲 Recent events</h2>
+    <div class="panel" id="events-list"></div>
+  </section>
+
+  <section>
+    <h2>📝 Active proposals</h2>
+    <div class="panel" id="proposals-list"></div>
+  </section>
+
+  <section>
+    <h2>🕰️ City timeline</h2>
+    <div class="panel timeline" id="timeline"></div>
+  </section>
+
+  <div class="links" id="repo-links">
+    <a href="#" id="link-issues">🗣️ Issues</a>
+    <a href="#" id="link-proposals">📝 Proposals</a>
+    <a href="#" id="link-rules">📜 Rules</a>
+    <a href="#" id="link-history">🗃️ Data history</a>
+    <a href="#" id="link-fork">🍴 Fork this city</a>
+  </div>
+  <div class="freshtag" id="freshness"></div>
+</div>
+
+<footer>
+  Merge City runs entirely on GitHub — no servers, no database. Fork the repository to found your own city with its own laws, history, and outcomes.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var FALLBACK = {
+    meta: { name: "Merge City", day: 0, citizens: 0, voters: 0, merge_score: 0, last_simulated: null,
+            emergencies: [], achievements: [], next_proposal_number: 1 },
+    stats: [], resources: {}, buildings: [], budget: {}, laws: [], citizens: [], events: [],
+    proposals: [], history: { population: [], treasury: [], happiness: [], pollution: [] }, timeline: []
+  };
+
+  // Link back to the repository that hosts this dashboard. On GitHub Pages
+  // the path is /<owner>/<repo>/, so forks link to themselves automatically;
+  // window.REPO_URL overrides for local previews and custom domains.
+  var REPO = window.REPO_URL;
+  if (!REPO && window.location.hostname.endsWith(".github.io")) {
+    var parts = window.location.pathname.split("/").filter(Boolean);
+    if (parts.length >= 2) REPO = "https://github.com/" + parts[0] + "/" + parts[1];
+  }
+  if (!REPO) REPO = "https://github.com/AI-City-Sandbox/Merge-City";
+  var ref = (window.REPO_BRANCH || "main") + "/";
+
+  function fillLink(id, path) {
+    var el = document.getElementById(id);
+    if (el) el.href = REPO + path;
+  }
+  fillLink("link-issues", "/issues");
+  fillLink("link-proposals", "/tree/" + ref + "proposals");
+  fillLink("link-rules", "/blob/" + ref + "GOVERNANCE.md");
+  fillLink("link-history", "/commits/" + ref + "data/city.json");
+  fillLink("link-fork", "/fork");
+
+  // Prefill a proposal file in GitHub's web editor (no token needed — the
+  // citizen only has to fill in their own `proposed_by` and open the PR).
+  function prefillUrl(type, extra, slug, title) {
+    var number = String((window.__nextProposalNumber || 1) + (window.__prefillCounter = (window.__prefillCounter || 0) + 1));
+    while (number.length < 4) number = "0" + number;
+    var filename = "proposals/" + number + "-" + slug + ".json";
+    var proposal = { type: type, title: title, slug: slug, proposed_by: "your-github-login" };
+    Object.keys(extra).forEach(function (key) { proposal[key] = extra[key]; });
+    var json = JSON.stringify(proposal, null, 2) + "\n";
+    return REPO + "/new/" + (window.REPO_BRANCH || "main") + "?filename=" + encodeURIComponent(filename) +
+      "&value=" + encodeURIComponent(json);
+  }
+
+  function fmt(n) {
+    if (n === null || n === undefined) return "—";
+    return Number(n).toLocaleString("en-US");
+  }
+
+  function arrow(trend) {
+    if (trend === "up") return '<span class="trend-up">▲</span>';
+    if (trend === "down") return '<span class="trend-down">▼</span>';
+    return '<span class="trend-flat">●</span>';
+  }
+
+  function escapeHtml(text) {
+    return String(text == null ? "" : text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function render(d) {
+    window.__nextProposalNumber = d.meta.next_proposal_number || 1;
+    document.getElementById("city-name").textContent = d.meta.name;
+    document.getElementById("day-pill").textContent = "🌇 Day " + d.meta.day +
+      " · " + d.meta.citizens + " citizens · " + d.meta.voters + " voters";
+    document.getElementById("score").textContent = d.meta.merge_score;
+
+    var achiev = document.getElementById("achievements");
+    var achievements = d.meta.achievements || [];
+    achiev.innerHTML = achievements.length
+      ? achievements.map(function (a) {
+          return '<span class="achievement" title="' + escapeHtml(a.desc) + '"><span class="aemoji">' +
+            escapeHtml(a.emoji) + '</span><span>' + escapeHtml(a.label) + "</span></span>";
+        }).join("")
+      : "";
+
+    var emerg = document.getElementById("emergency");
+    if (d.meta.emergencies && d.meta.emergencies.length) {
+      emerg.hidden = false;
+      emerg.innerHTML = "🚨 " + d.meta.emergencies.map(escapeHtml).join(" · ") +
+        " — propose emergency measures via a pull request (see GOVERNANCE.md)";
+    } else {
+      emerg.hidden = true;
+    }
+
+    var cards = document.getElementById("stats-cards");
+    cards.innerHTML = d.stats.map(function (s) {
+      return '<div class="card"><div class="label">' + escapeHtml(s.emoji) + " " + escapeHtml(s.label) + "</div>" +
+        '<div class="value">' + fmt(s.value) + ' <span class="unit">' + escapeHtml(s.unit) + "</span></div>" +
+        "<div>" + arrow(s.trend) + "</div></div>";
+    }).join("");
+
+    var gaugeColor = function (v) { return v >= 60 ? "var(--good)" : v >= 30 ? "var(--warn)" : "var(--bad)"; };
+    var gauges = document.getElementById("gauges");
+    var gaugeMeta = {
+      energy: ["⚡ Energy", 60], food: ["🌾 Food", 60], housing: ["🏠 Housing", 0], services: ["🏥 Services", 60]
+    };
+    var housingCap = (d.stats.find(function (s) { return s.key === "housing"; }) || {}).value || 0;
+    var population = (d.stats.find(function (s) { return s.key === "population"; }) || {}).value || 1;
+    gauges.innerHTML = Object.keys(gaugeMeta).map(function (key) {
+      var meta = gaugeMeta[key];
+      var value = d.resources[key] ? d.resources[key].value : 0;
+      var display = key === "housing" ? value + " / " + population + " occupied" : Math.round(value) + " / 100";
+      var percent = key === "housing" ? Math.min(100, Math.round((population / Math.max(value, 1)) * 100)) : Math.max(0, Math.min(100, value));
+      return '<div class="gauge"><div class="top"><span>' + meta[0] + "</span><span>" + display + "</span></div>" +
+        '<div class="bar"><div class="fill" style="width:' + percent + "%;background:" + gaugeColor(percent) + '"></div></div></div>';
+    }).join("");
+
+    var buildings = document.getElementById("buildings-table").querySelector("tbody");
+    buildings.innerHTML = d.buildings.length
+      ? d.buildings.map(function (b) {
+          return "<tr><td>" + escapeHtml(b.emoji) + " " + escapeHtml(b.name) + "</td><td class='num'>" + fmt(b.count) + "</td></tr>";
+        }).join("")
+      : '<tr><td colspan="2" class="empty">No buildings yet.</td></tr>';
+
+    var budgetNames = { services: "🏥 Services", infrastructure: "🛣️ Infrastructure", economy: "🏭 Economy", culture: "🎭 Culture", reserve: "🏦 Reserve" };
+    var budget = document.getElementById("budget-table").querySelector("tbody");
+    var budgetTotal = 0;
+    var rows = Object.keys(budgetNames).map(function (key) {
+      var value = d.budget[key] || 0;
+      budgetTotal += value;
+      return "<tr><td>" + budgetNames[key] + "</td><td class='num'>" + "●".repeat(value) + "<span class='muted'>" + "○".repeat(Math.max(0, 4 - value)) + "</span></td></tr>";
+    });
+    budget.innerHTML = rows.join("") + '<tr><td><strong>Total</strong></td><td class="num"><strong>' + budgetTotal + ' / 5</strong></td></tr>';
+
+    var laws = document.getElementById("laws-list");
+    laws.innerHTML = d.laws.length
+      ? d.laws.map(function (law) {
+          var effects = Object.entries(law.effects || {}).map(function (e) { return e[0] + " " + (e[1] >= 0 ? "+" : "") + e[1]; });
+          return "<li><strong>" + escapeHtml(law.title) + "</strong>" + (law.active ? "" : ' <span class="pill">repealed</span>') +
+            '<div class="muted">' + escapeHtml(effects.join(", ") || "symbolic") + (law.proposed_by ? " · proposed by @" + escapeHtml(law.proposed_by) : "") + "</div></li>";
+        }).join("")
+      : '<span class="empty">No laws yet — propose the first one.</span>';
+
+    var citizensEl = document.getElementById("citizens-list");
+    citizensEl.innerHTML = (d.citizens || []).length
+      ? d.citizens.map(function (c) {
+          return '<span class="citizen">👤 @' + escapeHtml(c.login) +
+            '<span class="status">joined day ' + (c.joined_day || "0") + "</span></span>";
+        }).join("")
+      : '<span class="empty">No citizens yet — be the first (CITIZENS.md).</span>';
+
+    var events = document.getElementById("events-list");
+    events.innerHTML = d.events.length
+      ? d.events.map(function (e) {
+          var title = e.issue
+            ? '<a href="' + REPO + "/issues/" + e.issue + '">' + escapeHtml(e.title) + "</a>"
+            : escapeHtml(e.title);
+          var pills = "";
+          if (e.resolved) pills += '<span class="pill resolved">resolved</span>';
+          else if (e.respond_by_day && d.meta.day <= e.respond_by_day) pills += '<span class="pill respond">respond by day ' + e.respond_by_day + "</span>";
+          if (e.major) pills += '<span class="pill major">major</span>';
+          var damage = Object.entries(e.damage || {}).map(function (x) { return x[0] + " ×" + x[1]; }).join(", ");
+          var buttons = "";
+          if (!e.resolved && e.responses && e.responses.length && d.meta.day <= e.respond_by_day) {
+            buttons = '<div>' + e.responses.map(function (option) {
+              var slug = ("respond-" + e.id + "-" + option.id).replace(/[^a-z0-9-]/g, "-").substring(0, 40);
+              var url = prefillUrl("event_response", { event_id: e.id, response: option.id, cost: option.cost }, slug, "Respond to " + e.title);
+              return '<a class="btn" href="' + url + '" target="_blank" rel="noopener">📝 ' + escapeHtml(option.title) + "</a> ";
+            }).join("") + "</div>";
+          }
+          return '<div class="event"><div class="day">Day ' + e.day + "</div><div><strong>" + title + "</strong>" + pills +
+            '<div class="muted">' + escapeHtml(e.flavor) + "</div>" +
+            (damage ? '<div class="muted">Damage: ' + escapeHtml(damage) + "</div>" : "") +
+            buttons + "</div></div>";
+        }).join("")
+      : '<span class="empty">No events yet. The city sleeps.</span>';
+
+    var proposals = document.getElementById("proposals-list");
+    var typeNames = { building: "🏗️ Building", law: "⚖️ Law", repeal: "📜 Repeal", budget: "💰 Budget", event_response: "🚨 Event response" };
+    proposals.innerHTML = d.proposals.length
+      ? '<table><thead><tr><th>File</th><th>Type</th><th>Title</th><th>Author</th></tr></thead><tbody>' +
+        d.proposals.map(function (p) {
+          return "<tr><td><code>" + escapeHtml(p.file) + "</code></td><td>" + (typeNames[p.type] || escapeHtml(p.type)) +
+            "</td><td>" + escapeHtml(p.title) + "</td><td>" + (p.proposed_by ? "@" + escapeHtml(p.proposed_by) : "—") + "</td></tr>";
+        }).join("") + "</tbody></table>"
+      : '<span class="empty">No pending proposals. Be the first: see proposals/README.md.</span>';
+
+    var timeline = document.getElementById("timeline");
+    var rows = (d.timeline || []).slice().reverse();
+    timeline.innerHTML = rows.length
+      ? rows.map(function (t) {
+          var delta = t.treasury_delta;
+          var deltaHtml = delta === null || delta === undefined ? "" :
+            '<span class="tdelta ' + (delta >= 0 ? "pos" : "neg") + '">' + (delta >= 0 ? "+" : "") + fmt(delta) + " ₡</span>";
+          var event = t.event ? '<span class="tevent">🎲 ' + escapeHtml(t.event) + "</span>" : "";
+          var emergency = (t.emergencies || []).length ? '<span class="badge">🚨</span>' : "";
+          return '<div class="tl-row"><span class="tday">Day ' + t.day + "</span><span>" + emergency + event + "</span>" + deltaHtml + "</div>";
+        }).join("")
+      : '<span class="empty">The timeline begins with the first simulated day.</span>';
+
+    var freshness = document.getElementById("freshness");
+    freshness.textContent = d.meta.last_simulated
+      ? "Last simulated " + new Date(d.meta.last_simulated).toLocaleString() + " · engine v" + (d.meta.engine_version || "?")
+      : "City not yet simulated. Run the initialization and simulation workflows (see README).";
+  }
+
+  function chart(id, series, color, fill) {
+    var canvas = document.getElementById(id);
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var data = series || [];
+    var dpr = window.devicePixelRatio || 1;
+    var width = canvas.clientWidth || 300, height = canvas.clientHeight || 190;
+    canvas.width = width * dpr; canvas.height = height * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, width, height);
+    ctx.font = "11px -apple-system, sans-serif";
+    var pad = { l: 34, r: 8, t: 8, b: 18 };
+    var values = data.map(function (p) { return p.value; }).filter(function (v) { return v !== null; });
+    if (!values.length) { ctx.fillStyle = "#8ea0bd"; ctx.fillText("no data yet", pad.l, height / 2); return; }
+    var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+    if (min === max) { min -= 1; max += 1; }
+    var x = function (i) { return pad.l + (i / Math.max(1, data.length - 1)) * (width - pad.l - pad.r); };
+    var y = function (v) { return pad.t + (1 - (v - min) / (max - min)) * (height - pad.t - pad.b); };
+    ctx.strokeStyle = "#24344f";
+    ctx.fillStyle = "#8ea0bd";
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, height - pad.b); ctx.lineTo(width - pad.r, height - pad.b);
+    ctx.stroke();
+    ctx.fillText(Math.round(max), 2, pad.t + 8);
+    ctx.fillText(Math.round(min), 2, height - pad.b);
+    ctx.fillText("Day " + data[0].day, pad.l, height - 5);
+    ctx.fillText("Day " + data[data.length - 1].day, width - 46, height - 5);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    var started = false;
+    data.forEach(function (point, i) {
+      if (point.value === null) { started = false; return; }
+      if (!started) { ctx.moveTo(x(i), y(point.value)); started = true; }
+      else ctx.lineTo(x(i), y(point.value));
+    });
+    ctx.stroke();
+    if (fill) {
+      ctx.lineTo(x(data.length - 1), height - pad.b);
+      ctx.lineTo(pad.l, height - pad.b);
+      ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill();
+    }
+  }
+
+  fetch("assets/dashboard.json?v=" + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error("dashboard.json missing"); return r.json(); })
+    .then(function (d) {
+      render(d);
+      chart("chart-pop", d.history.population, "#4cc2ff", "rgba(76,194,255,0.12)");
+      chart("chart-treasury", d.history.treasury, "#ffd166", "rgba(255,209,102,0.10)");
+      chart("chart-happiness", d.history.happiness, "#3ddc97", "rgba(61,220,151,0.10)");
+      chart("chart-pollution", d.history.pollution, "#ff6b6b", "rgba(255,107,107,0.10)");
+    })
+    .catch(function () { render(FALLBACK); });
+})();
+</script>
+</body>
+</html>

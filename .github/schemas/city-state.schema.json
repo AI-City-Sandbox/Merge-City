@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/AI-City-Sandbox/Merge-City/main/.github/schemas/city-state.schema.json",
+  "title": "Merge City state",
+  "description": "The canonical city state stored in data/city.json. Every change to this file is version-controlled and produced by the deterministic simulation engine.",
+  "type": "object",
+  "required": ["version", "name", "day", "created", "last_simulated", "stats", "buildings", "laws", "founded"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Engine version that produced this state.",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "name": { "type": "string", "description": "City display name." },
+    "day": { "type": "integer", "minimum": 0, "description": "Current simulated day." },
+    "created": { "type": "string", "format": "date-time" },
+    "last_simulated": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp of the last simulation run."
+    },
+    "founded": { "type": "integer", "description": "Unused today; reserved for timeline display." },
+    "stats": {
+      "type": "object",
+      "description": "All city statistics. Key `_`-prefixed fields are transient and never stored.",
+      "required": [
+        "population", "treasury", "happiness", "pollution",
+        "energy", "food", "housing", "employment", "services"
+      ],
+      "properties": {
+        "population": { "type": "integer", "minimum": 1 },
+        "treasury": { "type": "integer" },
+        "happiness": { "type": "number", "minimum": 0, "maximum": 100 },
+        "pollution": { "type": "number", "minimum": 0, "maximum": 100 },
+        "energy": { "type": "number", "minimum": 0, "maximum": 100 },
+        "food": { "type": "number", "minimum": 0, "maximum": 100 },
+        "housing": { "type": "integer", "minimum": 0 },
+        "employment": { "type": "number", "minimum": 0, "maximum": 100 },
+        "services": { "type": "number", "minimum": 0, "maximum": 100 },
+        "jobs": { "type": "integer", "minimum": 0 },
+        "unemployment": { "type": "number", "minimum": 0, "maximum": 100 },
+        "budget": {
+          "type": "object",
+          "description": "Budget multipliers, each 0-4. Sum is capped by validation (default 5).",
+          "properties": {
+            "services": { "type": "number", "minimum": 0, "maximum": 4 },
+            "infrastructure": { "type": "number", "minimum": 0, "maximum": 4 },
+            "economy": { "type": "number", "minimum": 0, "maximum": 4 },
+            "culture": { "type": "number", "minimum": 0, "maximum": 4 },
+            "reserve": { "type": "number", "minimum": 0, "maximum": 4 }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "buildings": {
+      "type": "object",
+      "description": "Building type -> count.",
+      "properties": {
+        "house": { "type": "integer", "minimum": 0 },
+        "farm": { "type": "integer", "minimum": 0 },
+        "solar_plant": { "type": "integer", "minimum": 0 },
+        "wind_turbine": { "type": "integer", "minimum": 0 },
+        "factory": { "type": "integer", "minimum": 0 },
+        "shop": { "type": "integer", "minimum": 0 },
+        "park": { "type": "integer", "minimum": 0 },
+        "hospital": { "type": "integer", "minimum": 0 },
+        "school": { "type": "integer", "minimum": 0 },
+        "police_station": { "type": "integer", "minimum": 0 },
+        "library": { "type": "integer", "minimum": 0 },
+        "road": { "type": "integer", "minimum": 0 },
+        "recycling_center": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "laws": {
+      "type": "array",
+      "description": "Active and repealed laws/policies adopted through pull requests.",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "slug", "type", "active", "effects"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "slug": { "type": "string", "pattern": "^[a-z0-9-]{3,40}$" },
+          "type": { "type": "string", "enum": ["law", "policy"] },
+          "active": { "type": "boolean" },
+          "effects": {
+            "type": "object",
+            "description": "Allowed keys only (see catalog.LAW_EFFECT_KEYS)."
+          },
+          "proposed_by": { "type": ["string", "null"] },
+          "day": { "type": "integer" }
+        }
+      }
+    }
+  }
+}

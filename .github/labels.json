@@ -1,0 +1,16 @@
+[
+  {"name": "citizen", "color": "0e8a16", "description": "Approved citizen of Merge City"},
+  {"name": "proposal", "color": "1d76db", "description": "A proposal to change the city (law, building, budget)"},
+  {"name": "event", "color": "fbca04", "description": "A random city event"},
+  {"name": "major-event", "color": "b60205", "description": "A severe random city event"},
+  {"name": "emergency", "color": "d93f0b", "description": "City emergency condition"},
+  {"name": "roll-call", "color": "5319e7", "description": "Roll Call — citizen registration issue"},
+  {"name": "voting", "color": "0e8a16", "description": "Voting and elections"},
+  {"name": "debate", "color": "c5def5", "description": "Discussion and debate"},
+  {"name": "election", "color": "ffd33d", "description": "Election season"},
+  {"name": "law", "color": "7057ff", "description": "Laws and policies"},
+  {"name": "building", "color": "a2eeef", "description": "Construction proposals"},
+  {"name": "budget", "color": "fef2c0", "description": "Budget proposals"},
+  {"name": "good-first-issue", "color": "7057ff", "description": "Good for newcomers"},
+  {"name": "help-wanted", "color": "008672", "description": "The city needs volunteers"}
+]

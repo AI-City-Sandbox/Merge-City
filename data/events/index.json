@@ -1,0 +1,125 @@
+{
+  "day-12-drought": {
+    "damage": {},
+    "day": 12,
+    "effects": {
+      "food": -15,
+      "happiness": -3,
+      "pollution": 2,
+      "treasury": -150
+    },
+    "flavor": "Weeks without rain strain the reservoirs and the farms.",
+    "id": "day-12-drought",
+    "issue": null,
+    "major": false,
+    "resolved": null,
+    "respond_by_day": null,
+    "responses": null,
+    "title": "Drought",
+    "type": "drought"
+  },
+  "day-2-economic_boom": {
+    "damage": {},
+    "day": 2,
+    "effects": {
+      "happiness": 3,
+      "treasury": 600
+    },
+    "flavor": "A local startup ships version 1.0. Investment pours into the city.",
+    "id": "day-2-economic_boom",
+    "issue": null,
+    "major": false,
+    "resolved": null,
+    "respond_by_day": null,
+    "responses": null,
+    "title": "Economic Boom",
+    "type": "economic_boom"
+  },
+  "day-4-volunteer_day": {
+    "damage": {},
+    "day": 4,
+    "effects": {
+      "happiness": 3,
+      "pollution": -4,
+      "services": 4,
+      "treasury": -100
+    },
+    "flavor": "Half the city shows up to repaint the library, plant trees, and clear the parks. Civic pride spikes.",
+    "id": "day-4-volunteer_day",
+    "issue": null,
+    "major": false,
+    "resolved": null,
+    "respond_by_day": null,
+    "responses": null,
+    "title": "Volunteer Day",
+    "type": "volunteer_day"
+  },
+  "day-8-storm": {
+    "damage": {
+      "house": 1,
+      "road": 1
+    },
+    "day": 8,
+    "effects": {
+      "building_damage": {
+        "house": 1,
+        "road": 1
+      },
+      "happiness": -4,
+      "treasury": -300
+    },
+    "flavor": "A thunderstorm rolls in from the upstream coast. A road is washed out and a house loses its roof.",
+    "id": "day-8-storm",
+    "issue": null,
+    "major": true,
+    "resolved": null,
+    "respond_by_day": 10,
+    "responses": [
+      {
+        "cost": 250,
+        "effects": {
+          "happiness": 2
+        },
+        "id": "repair",
+        "repair": true,
+        "title": "Emergency repairs (\u20a1250)"
+      }
+    ],
+    "title": "Storm",
+    "type": "storm"
+  },
+  "day-9-storm": {
+    "damage": {
+      "house": 1,
+      "road": 1
+    },
+    "day": 9,
+    "effects": {
+      "building_damage": {
+        "house": 1,
+        "road": 1
+      },
+      "happiness": -4,
+      "treasury": -300
+    },
+    "flavor": "A thunderstorm rolls in from the upstream coast. A road is washed out and a house loses its roof.",
+    "id": "day-9-storm",
+    "issue": null,
+    "major": true,
+    "resolved": null,
+    "respond_by_day": 11,
+    "responses": [
+      {
+        "cost": 250,
+        "effects": {
+          "happiness": 2
+        },
+        "id": "repair",
+        "repair": true,
+        "title": "Emergency repairs (\u20a1250)"
+      }
+    ],
+    "title": "Storm",
+    "type": "storm"
+  }
+}

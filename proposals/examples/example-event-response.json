@@ -1,0 +1,9 @@
+{
+  "type": "event_response",
+  "title": "Emergency repairs after the storm",
+  "slug": "storm-emergency-repairs",
+  "proposed_by": "your-github-login",
+  "event_id": "day-12-storm",
+  "response": "repair",
+  "cost": 250
+}

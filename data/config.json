@@ -1,0 +1,8 @@
+{
+  "event_seed_salt": "merge-city-events",
+  "event_chance": 0.45,
+  "events_enabled": true,
+  "max_history_days": 120,
+  "max_events": 90,
+  "rng_fallback_seed": 20260101
+}
