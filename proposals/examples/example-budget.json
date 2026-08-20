@@ -1,0 +1,13 @@
+{
+  "type": "budget",
+  "title": "Invest in the economy",
+  "slug": "invest-in-the-economy",
+  "proposed_by": "your-github-login",
+  "budget": {
+    "economy": 2,
+    "services": 1,
+    "infrastructure": 1,
+    "culture": 1,
+    "reserve": 0
+  }
+}

@@ -1,0 +1,57 @@
+name: Validate & render dashboard
+
+# Every push that touches city data re-validates the state and re-renders
+# docs/assets/dashboard.json, which the GitHub Pages frontend reads. The
+# dashboard is therefore always a pure projection of the committed data.
+#
+# Permissions: `contents: write` (dashboard commit). Read-only otherwise.
+
+on:
+  push:
+    paths:
+      - "data/**"
+      - "proposals/**"
+      - "engine/**"
+      - "scripts/**"
+      - ".github/voters.json"
+      - ".github/labels.json"
+      - ".github/schemas/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: validate-render
+  cancel-in-progress: true
+
+jobs:
+  validate-and-render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Skip self-triggered dashboard commits
+        run: |
+          if git log -1 --pretty=%s | grep -q "^\[dashboard\]"; then
+            echo "dashboard-only commit; nothing to do"
+            exit 0
+          fi
+
+      - name: Validate city state
+        run: python3 scripts/main.py validate-all
+
+      - name: Render dashboard data
+        run: python3 scripts/render.py
+
+      - name: Commit dashboard
+        run: |
+          git config user.name "Merge City Bot"
+          git config user.email "merge-city-bot@users.noreply.github.com"
+          git add docs/assets/dashboard.json data/reports/index.json
+          if [ -n "$(git status --porcelain)" ]; then
+            git commit -m "[dashboard] day $(python3 -c "import json;print(json.load(open('data/city.json'))['day'])" )"
+            git push origin HEAD
+          fi

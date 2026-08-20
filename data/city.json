@@ -1,0 +1,57 @@
+{
+  "buildings": {
+    "factory": 1,
+    "farm": 2,
+    "hospital": 1,
+    "house": 8,
+    "library": 1,
+    "park": 2,
+    "police_station": 1,
+    "recycling_center": 1,
+    "road": 3,
+    "school": 1,
+    "shop": 3,
+    "solar_plant": 1,
+    "wind_turbine": 0
+  },
+  "created": "2026-01-01T00:00:00Z",
+  "day": 14,
+  "founded": 0,
+  "last_simulated": "2026-08-20T21:17:54Z",
+  "laws": [
+    {
+      "active": true,
+      "day": 0,
+      "effects": {
+        "tax_mod": 0
+      },
+      "id": "law-founding-charter",
+      "proposed_by": "founders",
+      "slug": "founding-charter",
+      "title": "Founding Charter",
+      "type": "law"
+    }
+  ],
+  "name": "Merge City",
+  "stats": {
+    "budget": {
+      "culture": 1,
+      "economy": 1,
+      "infrastructure": 1,
+      "reserve": 1,
+      "services": 1
+    },
+    "employment": 76,
+    "energy": 37,
+    "food": 98,
+    "happiness": 67,
+    "housing": 80,
+    "jobs": 48,
+    "pollution": 20,
+    "population": 80,
+    "services": 37,
+    "treasury": 5860,
+    "unemployment": 24
+  },
+  "version": "1.0.0"
+}

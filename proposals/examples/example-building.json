@@ -1,0 +1,8 @@
+{
+  "type": "building",
+  "title": "Build two more houses",
+  "slug": "two-more-houses",
+  "proposed_by": "your-github-login",
+  "building": "house",
+  "units": 2
+}

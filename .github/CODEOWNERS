@@ -1,0 +1,4 @@
+# Sensitive automation paths. Add your maintainers here (comma-separated
+# GitHub usernames) so workflow changes require their review.
+# See SECURITY.md "Recommended repository settings".
+/.github/workflows/  @AI-City-Sandbox

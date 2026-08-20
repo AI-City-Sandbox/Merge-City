@@ -1,0 +1,150 @@
+{
+  "day-10-housing_shortage": {
+    "damage": {},
+    "day": 10,
+    "effects": {
+      "happiness": -6,
+      "population": -5
+    },
+    "flavor": "Every apartment in the city is taken. Rents climb and newcomers are turned away.",
+    "id": "day-10-housing_shortage",
+    "issue": null,
+    "major": false,
+    "resolved": null,
+    "respond_by_day": null,
+    "responses": null,
+    "title": "Housing Shortage",
+    "type": "housing_shortage"
+  },
+  "day-11-festival": {
+    "damage": {},
+    "day": 11,
+    "effects": {
+      "happiness": 5,
+      "treasury": -150
+    },
+    "flavor": "The annual Merge Festival fills the parks with music and street food.",
+    "id": "day-11-festival",
+    "issue": null,
+    "major": false,
+    "resolved": null,
+    "respond_by_day": null,
+    "responses": null,
+    "title": "City Festival",
+    "type": "festival"
+  },
+  "day-12-flu_season": {
+    "damage": {},
+    "day": 12,
+    "effects": {
+      "happiness": -5,
+      "population_pct": -3
+    },
+    "flavor": "A nasty bug spreads through the city. Clinics fill up within hours.",
+    "id": "day-12-flu_season",
+    "issue": null,
+    "major": true,
+    "resolved": null,
+    "respond_by_day": 14,
+    "responses": [
+      {
+        "cost": 300,
+        "effects": {
+          "happiness": 3
+        },
+        "id": "clinics",
+        "title": "Open emergency clinics (\u20a1300)"
+      }
+    ],
+    "title": "Flu Season",
+    "type": "flu_season"
+  },
+  "day-13-tourists_arrive": {
+    "damage": {},
+    "day": 13,
+    "effects": {
+      "happiness": 2,
+      "pollution": 2,
+      "treasury": 250
+    },
+    "flavor": "A delegation of sightseers from a neighboring repository floods the streets, spending coin everywhere.",
+    "id": "day-13-tourists_arrive",
+    "issue": null,
+    "major": false,
+    "resolved": null,
+    "respond_by_day": null,
+    "responses": null,
+    "title": "Tourists Arrive",
+    "type": "tourists_arrive"
+  },
+  "day-2-economic_boom": {
+    "damage": {},
+    "day": 2,
+    "effects": {
+      "happiness": 3,
+      "treasury": 600
+    },
+    "flavor": "A local startup ships version 1.0. Investment pours into the city.",
+    "id": "day-2-economic_boom",
+    "issue": null,
+    "major": false,
+    "resolved": null,
+    "respond_by_day": null,
+    "responses": null,
+    "title": "Economic Boom",
+    "type": "economic_boom"
+  },
+  "day-4-strike": {
+    "damage": {},
+    "day": 4,
+    "effects": {
+      "happiness": -3,
+      "income_mod": -50
+    },
+    "flavor": "The city's labor union walks out over working conditions. Production halts for the day.",
+    "id": "day-4-strike",
+    "issue": null,
+    "major": false,
+    "resolved": null,
+    "respond_by_day": null,
+    "responses": null,
+    "title": "General Strike",
+    "type": "strike"
+  },
+  "day-7-tourists_arrive": {
+    "damage": {},
+    "day": 7,
+    "effects": {
+      "happiness": 2,
+      "pollution": 2,
+      "treasury": 250
+    },
+    "flavor": "A delegation of sightseers from a neighboring repository floods the streets, spending coin everywhere.",
+    "id": "day-7-tourists_arrive",
+    "issue": null,
+    "major": false,
+    "resolved": null,
+    "respond_by_day": null,
+    "responses": null,
+    "title": "Tourists Arrive",
+    "type": "tourists_arrive"
+  },
+  "day-9-tourists_arrive": {
+    "damage": {},
+    "day": 9,
+    "effects": {
+      "happiness": 2,
+      "pollution": 2,
+      "treasury": 250
+    },
+    "flavor": "A delegation of sightseers from a neighboring repository floods the streets, spending coin everywhere.",
+    "id": "day-9-tourists_arrive",
+    "issue": null,
+    "major": false,
+    "resolved": null,
+    "respond_by_day": null,
+    "responses": null,
+    "title": "Tourists Arrive",
+    "type": "tourists_arrive"
+  }
+}

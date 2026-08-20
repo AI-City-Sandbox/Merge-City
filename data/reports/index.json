@@ -1,0 +1,100 @@
+[
+  {
+    "day": 1,
+    "emergencies": [],
+    "event": "Clear Skies",
+    "population": 55,
+    "treasury": 3134
+  },
+  {
+    "day": 2,
+    "emergencies": [],
+    "event": "Tech Breakthrough",
+    "population": 59,
+    "treasury": 3423
+  },
+  {
+    "day": 3,
+    "emergencies": [],
+    "event": null,
+    "population": 63,
+    "treasury": 3565
+  },
+  {
+    "day": 4,
+    "emergencies": [],
+    "event": null,
+    "population": 67,
+    "treasury": 3706
+  },
+  {
+    "day": 5,
+    "emergencies": [],
+    "event": null,
+    "population": 70,
+    "treasury": 3844
+  },
+  {
+    "day": 6,
+    "emergencies": [],
+    "event": "Drought",
+    "population": 73,
+    "treasury": 3827
+  },
+  {
+    "day": 7,
+    "emergencies": [],
+    "event": null,
+    "population": 75,
+    "treasury": 3953
+  },
+  {
+    "day": 8,
+    "emergencies": [],
+    "event": "Recession",
+    "population": 77,
+    "treasury": 3671
+  },
+  {
+    "day": 9,
+    "emergencies": [],
+    "event": "City Festival",
+    "population": 79,
+    "treasury": 3631
+  },
+  {
+    "day": 10,
+    "emergencies": [],
+    "event": "Economic Boom",
+    "population": 80,
+    "treasury": 4333
+  },
+  {
+    "day": 11,
+    "emergencies": [],
+    "event": "Clear Skies",
+    "population": 80,
+    "treasury": 4429
+  },
+  {
+    "day": 12,
+    "emergencies": [],
+    "event": "City Festival",
+    "population": 80,
+    "treasury": 4370
+  },
+  {
+    "day": 13,
+    "emergencies": [],
+    "event": null,
+    "population": 80,
+    "treasury": 4457
+  },
+  {
+    "day": 14,
+    "emergencies": [],
+    "event": null,
+    "population": 80,
+    "treasury": 4542
+  }
+]

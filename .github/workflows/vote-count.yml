@@ -1,0 +1,36 @@
+name: Voter census
+
+# When citizens react 🎉 to the Roll Call issue, this workflow refreshes the
+# committed voter registry (.github/voters.json). Proposal checks and the
+# simulation read that registry to verify voting eligibility.
+#
+# Permissions: `contents: write` (committing the census), `issues: read`
+# (reading Roll Call reactions).
+
+on:
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: "0 */12 * * *"   # catches 🎉 reactions, which do not fire webhooks
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: voter-census
+  cancel-in-progress: false
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Refresh the voter census
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/main.py count-votes --commit

@@ -1,0 +1,40 @@
+name: 💬 Debate
+description: Open a public debate about a proposal, policy, or the state of the city.
+title: "Debate: <topic>"
+labels: ["debate"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Debates happen in Issues. Link the proposal or event you are debating,
+        argue in good faith, and remember that **the vote happens on the
+        proposal's pull request** (👍/👎 + citizen 🎉 reactions) and on the
+        [Roll Call issue](../../issues?q=label%3Aroll-call) for elections.
+
+  - type: textarea
+    id: topic
+    attributes:
+      label: What are we debating?
+      description: Link the proposal PR, event issue, or law you want to discuss.
+    validations:
+      required: true
+
+  - type: textarea
+    id: position
+    attributes:
+      label: Your position
+      description: State your position and reasoning.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Desired outcome
+      options:
+        - "Amend the proposal"
+        - "Pass the proposal"
+        - "Reject the proposal"
+        - "Open discussion, no vote yet"
+    validations:
+      required: true

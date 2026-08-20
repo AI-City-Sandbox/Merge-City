@@ -1,0 +1,12 @@
+{
+  "type": "law",
+  "title": "Clean Air Act",
+  "slug": "clean-air-act",
+  "proposed_by": "your-github-login",
+  "law_type": "law",
+  "effects": {
+    "pollution_mod": -8,
+    "happiness_mod": 2,
+    "maintenance_mod": 3
+  }
+}

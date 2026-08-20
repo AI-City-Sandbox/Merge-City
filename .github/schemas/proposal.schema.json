@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AI-City-Sandbox/Merge-City/main/.github/schemas/proposal.schema.json",
+  "$id": "https://raw.githubusercontent.com/AI-City-Sandbox/Merge-City/main/.github/schemas/proposal.schema.json",
+  "title": "Merge City proposal",
+  "description": "A proposal file stored in proposals/ (e.g. proposals/0001-solar-panels.json).",
+  "type": "object",
+  "required": ["type", "title", "slug"],
+  "properties": {
+    "type": { "type": "string", "enum": ["building", "law", "budget", "event_response"] },
+    "title": { "type": "string", "minLength": 5, "maxLength": 80 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]{3,40}$" },
+    "proposed_by": { "type": "string", "description": "GitHub login of the proposer." },
+    "building": { "type": "string", "description": "Required when type=building." },
+    "units": { "type": "integer", "minimum": 1, "maximum": 3, "description": "Required when type=building; capped at 3/day by the engine." },
+    "effects": {
+      "type": "object",
+      "description": "Required when type=law. Allowed keys: tax_mod, happiness_mod, pollution_mod, income_mod, maintenance_mod, energy_mod, food_mod, housing_mod, employment_mod, services_mod. Values -25..25.",
+      "additionalProperties": { "type": "number" }
+    },
+    "law_type": { "type": "string", "enum": ["law", "policy"] },
+    "budget": {
+      "type": "object",
+      "description": "Required when type=budget. A complete budget: all five categories, each 0-4, sum <= 5.",
+      "required": ["services", "infrastructure", "economy", "culture", "reserve"],
+      "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 4 }
+    },
+    "event_id": { "type": "string", "pattern": "^day-\\d+-[a-z0-9_]+$", "description": "Required when type=event_response." },
+    "response": { "type": "string", "enum": ["repair", "clean_up", "clinics"], "description": "Required when type=event_response." },
+    "cost": { "type": "integer", "minimum": 0, "description": "Required when type=event_response; must match the announced option." }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "building" } } },
+      "then": { "required": ["building", "units"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "law" } } },
+      "then": { "required": ["effects"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "budget" } } },
+      "then": { "required": ["budget"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "event_response" } } },
+      "then": { "required": ["event_id", "response", "cost"] }
+    }
+  ]
+}

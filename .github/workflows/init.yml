@@ -1,0 +1,54 @@
+name: City initialization
+
+# Run manually once after forking (Actions → "City initialization" → Run workflow),
+# and re-run whenever the founding data changes. It validates the repository,
+# creates the Roll Call registration issue, applies the city's labels, renders
+# the dashboard, and commits the results.
+#
+# Permissions: writes to `contents` (dashboard commit), `issues` (Roll Call
+# issue + labels). The GITHUB_TOKEN is the only credential used.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: init
+  cancel-in-progress: false
+
+jobs:
+  init:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate repository data
+        run: python3 scripts/main.py validate-all
+
+      - name: Apply city labels
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/init_city.py apply-labels
+
+      - name: Create the Roll Call issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/init_city.py create-roll-call
+
+      - name: Render dashboard data
+        run: python3 scripts/render.py
+
+      - name: Commit initialization artifacts
+        run: |
+          git config user.name "Merge City Bot"
+          git config user.email "merge-city-bot@users.noreply.github.com"
+          git add docs/assets/dashboard.json data/reports/index.json 2>/dev/null || true
+          if [ -n "$(git status --porcelain)" ]; then
+            git commit -m "[init] city initialized (day $(python3 -c "import json;print(json.load(open('data/city.json'))['day'])"))"
+            git push origin HEAD
+          fi

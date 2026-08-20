@@ -1,0 +1,52 @@
+name: 🗳️ Citizen Registration
+description: Become a citizen of Merge City and earn the right to propose and vote.
+title: "Citizen registration: <your name or handle>"
+labels: ["citizen"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome, future citizen! Citizenship gives you the right to **propose
+        laws, buildings, and budgets** through pull requests, and to **vote**
+        with 🎉 reactions.
+
+        **How registration works** (details in [CITIZENS.md](../../blob/main/CITIZENS.md)):
+        1. Submit this issue.
+        2. A maintainer (or the [Roll Call issue](../../issues?q=label%3Aroll-call))
+           checks that your account is older than 7 days.
+        3. Once approved, the issue is labeled `citizen` and closed — you are a citizen.
+
+  - type: input
+    id: name
+    attributes:
+      label: Citizen name
+      description: What the city ledger should call you.
+      placeholder: "e.g. Ada the Builder"
+    validations:
+      required: true
+
+  - type: input
+    id: handle
+    attributes:
+      label: GitHub handle
+      description: Your GitHub login. This is how proposals and votes are attributed.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why do you want to join Merge City?
+      description: A sentence or two is plenty. The best registrations say what you'd like to build or change.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: pledge
+    attributes:
+      label: Citizen's pledge
+      options:
+        - label: I have read and agree to follow the [Code of Conduct](../../blob/main/CODE_OF_CONDUCT.md) and [city rules](../../blob/main/GOVERNANCE.md).
+          required: true
+        - label: I understand that citizenship may be revoked for vote fraud, spam, or Code of Conduct violations.
+          required: true
